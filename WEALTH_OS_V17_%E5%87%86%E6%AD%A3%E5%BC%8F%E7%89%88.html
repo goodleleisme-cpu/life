@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<title>个人财富管理系统 V17</title>
+<style>
+:root{--bg:#f3f0e8;--paper:#fbfaf6;--card:rgba(255,255,255,.84);--ink:#302d26;--muted:#8f897c;--line:rgba(126,108,76,.15);--gold:#b69a65;--gold2:#8b744d;--sage:#78917e;--rose:#ae786f;--blue:#8093a1;--shadow:0 15px 40px rgba(67,57,39,.065),inset 0 1px 0 rgba(255,255,255,.92);--r:19px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}body{background:radial-gradient(ellipse at 8% -6%,#fff,transparent 34%),radial-gradient(ellipse at 95% 18%,rgba(207,190,153,.23),transparent 32%),linear-gradient(155deg,#faf8f2,#f0ede5 58%,#f6f4ee)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(182,154,101,.25);outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.positive{color:#62836b!important}.negative{color:#a75e55!important}.mono{font-variant-numeric:tabular-nums}.app{min-height:100vh;max-width:1480px;margin:0 auto;display:grid;grid-template-columns:232px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;padding:28px 16px 22px 22px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:2px 8px}.brand-mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;color:#faf7ed;background:linear-gradient(145deg,#8c7958,#423c30);box-shadow:0 8px 18px rgba(72,58,34,.16);font-weight:800;font-size:17px}.brand strong{display:block;font-size:15px;letter-spacing:.02em}.brand small{display:block;margin-top:4px;font-size:10px;color:#a19887}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#756f63;text-align:left;padding:13px 14px;border-radius:13px;font-size:13px;font-weight:620;display:flex;align-items:center;gap:12px}.nav button .ico{width:22px;height:22px;display:grid;place-items:center;font-size:17px;color:#9b8965}.nav button.active{background:rgba(255,255,255,.76);color:#3c382f;box-shadow:0 4px 16px rgba(73,62,42,.055),inset 0 0 0 1px rgba(255,255,255,.9)}.nav button.active .ico{color:#896f43}.side-bottom{margin-top:auto;padding:14px 11px;border-top:1px solid var(--line);color:#9a9386;font-size:10px;line-height:1.7}.side-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.side-actions button{border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:9px;padding:7px 9px;color:#85785f;font-size:10px}.main{min-width:0;padding:30px 34px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px}.page-heading h1{margin:0;font-size:25px;font-weight:740;letter-spacing:-.04em}.page-heading p{margin:7px 0 0;color:var(--muted);font-size:11px}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.icon-action,.soft-btn,.primary-btn,.danger-btn{border:1px solid var(--line);border-radius:12px;min-height:38px;padding:0 13px;color:#756748;background:rgba(255,255,255,.68);font-size:11px;font-weight:650}.primary-btn{border:0;color:#fffaf1;background:linear-gradient(135deg,#b8a174,#887047);box-shadow:0 7px 16px rgba(137,112,67,.16)}.danger-btn{color:#a36860;background:rgba(174,120,111,.08);border-color:rgba(174,120,111,.18)}.page{display:none;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}.card{border:1px solid rgba(255,255,255,.94);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);min-width:0}.hero-card{padding:24px 25px 20px;position:relative;overflow:hidden;background:linear-gradient(130deg,rgba(255,255,255,.94),rgba(255,255,255,.78) 55%,rgba(231,220,198,.64))}.hero-card:after{content:"";position:absolute;width:240px;height:190px;right:-75px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(205,180,132,.3),transparent 70%);pointer-events:none}.hero-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.eyebrow{color:#9a8966;font-size:10px;font-weight:750;letter-spacing:.12em}.privacy-btn{border:1px solid rgba(255,255,255,.95);border-radius:99px;background:rgba(255,255,255,.62);padding:7px 11px;color:#887b62;font-size:10px}.hero-label{margin-top:21px;font-size:12px;color:#786e5b}.hero-value{font-size:clamp(34px,5vw,49px);line-height:1.12;letter-spacing:-.065em;font-weight:520;margin-top:5px;font-variant-numeric:tabular-nums}.hero-meta{margin-top:12px;color:#918979;font-size:10px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}.metric-card{padding:16px 17px;min-height:102px}.metric-card .label{font-size:10px;color:#8f887b}.metric-card strong{display:block;margin-top:12px;font-size:21px;font-weight:740;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric-card small{display:block;margin-top:5px;color:#a29a8c;font-size:9px;line-height:1.5}.subline{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 4px 2px;color:#837c70;font-size:11px}.subline b{color:#4b473e;font-size:12px;margin-left:5px;font-variant-numeric:tabular-nums}.overview-lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:13px;margin-top:14px}.panel-card{padding:19px 20px}.panel-title{font-size:13px;font-weight:740;margin:0 0 14px}.distribution{display:grid;gap:11px}.dist-row{display:grid;grid-template-columns:104px minmax(0,1fr) 88px;align-items:center;gap:10px;font-size:10px;color:#777164}.dist-track{height:8px;border-radius:99px;background:#eeeae1;overflow:hidden}.dist-bar{height:100%;border-radius:99px;background:var(--bar,var(--gold));width:0}.dist-val{text-align:right;color:#5f594f;font-weight:650;font-variant-numeric:tabular-nums}.cashflow-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cashflow-mini div{padding:12px;border-radius:13px;background:#f7f5ef}.cashflow-mini span{display:block;color:#999183;font-size:9px}.cashflow-mini strong{display:block;margin-top:7px;font-size:15px;font-variant-numeric:tabular-nums}.cash-setup{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.5);color:#918979;font-size:10px}.cash-setup button{border:0;background:none;color:#8b744d;font-weight:700;font-size:10px}.debt-fold{margin-top:14px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.54)}.debt-fold summary{padding:13px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;color:#807664;font-size:11px}.debt-fold summary::-webkit-details-marker{display:none}.debt-fold summary b{color:#655d50}.debt-fold-content{padding:0 0 13px}.debt-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(126,108,76,.1);font-size:10px}.section-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:15px}.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.segmented{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#eae6dc}.segmented button{border:0;border-radius:8px;background:transparent;padding:7px 12px;color:#827b6d;font-size:10px}.segmented button.active{background:#fffefa;color:#413b30;box-shadow:0 2px 7px rgba(64,54,38,.07)}.select,.search{min-height:35px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:rgba(255,255,255,.75);color:#595347;font-size:10px}.search{min-width:180px}.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.summary-chip{padding:14px 16px}.summary-chip span{display:block;color:#928a7d;font-size:10px}.summary-chip strong{display:block;margin-top:7px;font-size:18px;font-variant-numeric:tabular-nums}.table-card{overflow:hidden}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:13px 15px;border-bottom:1px solid rgba(126,108,76,.1);text-align:left;font-size:10px;white-space:nowrap}th{color:#918a7d;font-weight:650;background:rgba(247,245,239,.8)}td{color:#565146}td.amount{text-align:right;font-weight:700;font-size:11px;font-variant-numeric:tabular-nums}td:last-child,th:last-child{text-align:right}.row-actions{display:flex;justify-content:flex-end;gap:5px}.text-btn{border:0;background:none;color:#8a744a;font-size:10px;padding:5px}.text-btn.delete{color:#a56c63}.empty{padding:35px 16px;text-align:center;color:#a19a8d;font-size:11px}.asset-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.asset-summary .summary-chip{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.94);border-radius:16px}.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.filter-chip{flex:0 0 auto;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.6);padding:8px 12px;color:#827b6d;font-size:10px}.filter-chip.active{background:#806d4c;color:white;border-color:#806d4c}.asset-list{display:grid;gap:10px}.asset-card{padding:16px 17px}.asset-main{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.asset-name{font-size:13px;font-weight:750}.asset-type{display:inline-block;margin-top:6px;padding:4px 7px;border-radius:7px;background:#f3f0e8;color:#8b7958;font-size:9px}.asset-value{text-align:right;font-size:17px;font-weight:760;font-variant-numeric:tabular-nums}.asset-share{margin-top:4px;color:#a39b8d;font-size:9px}.asset-meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:11px;color:#898274;font-size:9px}.asset-actions{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}.asset-loans{margin-top:11px;border-top:1px solid rgba(126,108,76,.11);padding-top:9px}.asset-loans summary{cursor:pointer;color:#82765f;font-size:10px}.loan-inline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:10px;color:#746d60}.loan-inline button{border:0;background:none;color:#8b744d;font-size:10px}.allocation-card{margin-bottom:14px;padding:18px}.sim-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px;padding:5px;background:#eae6dc;border-radius:13px}.sim-tabs button{border:0;border-radius:9px;padding:9px 13px;color:#777164;background:transparent;font-size:10px;font-weight:650}.sim-tabs button.active{background:#fffefa;color:#40392e;box-shadow:0 2px 8px rgba(70,59,41,.07)}.sim-pane{display:none}.sim-pane.active{display:block}.sim-card{padding:19px}.sim-base{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sim-base .summary-chip{border:1px solid var(--line);border-radius:12px;background:#faf8f3}.sim-base .summary-chip strong{font-size:15px}.sim-note{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f7f4ec;color:#777062;font-size:10px;line-height:1.75}.sim-action{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.field{display:grid;gap:6px;margin-top:11px;min-width:0}.field.full{grid-column:1/-1}.field label{color:#827b6e;font-size:10px}.field input,.field select,.field textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:0 11px;background:white;color:#433e34;font-size:12px;min-width:0}.field textarea{padding:10px;min-height:68px}.assumption-heading{margin:15px 0 10px;font-size:11px;font-weight:750;color:#7c6b4b}.assumption-grid .field input,.assumption-grid .field select{min-height:39px}.advanced-fold{margin-top:13px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.48)}.advanced-fold summary{padding:12px 0;cursor:pointer;color:#7e725b;font-size:10px;font-weight:700;list-style:none}.advanced-fold[open]{padding-bottom:12px}.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.result-card{padding:14px;border-radius:13px;border:1px solid var(--line);background:#fbfaf7}.result-card span{display:block;color:#90897c;font-size:9px}.result-card strong{display:block;margin-top:8px;font-size:17px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.chart-box{position:relative;width:100%;height:250px;min-height:250px;border:1px solid var(--line);border-radius:13px;background:#fffefa;padding:9px}.chart-box canvas{width:100%;height:230px;display:block}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px;color:#80796c;font-size:9px}.chart-legend span{display:inline-flex;align-items:center;gap:5px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%}.milestone-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.milestone-item{padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fbfaf7;min-width:0}.milestone-item span{display:block;color:#8e877a;font-size:9px}.milestone-item strong{display:block;margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.milestone-item small{display:block;margin-top:4px;color:#9c9487;font-size:8px}.milestone-table{margin-top:15px;overflow:auto;border:1px solid var(--line);border-radius:13px}.milestone-table table{min-width:720px}.decision-banner{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding:17px;border:1px solid var(--line);border-radius:15px;background:#faf8f3;margin-bottom:13px}.risk-tag{padding:9px 11px;border-radius:99px;font-size:10px;font-weight:800;white-space:nowrap}.risk-tag.low{background:#e6f1e7;color:#39764a}.risk-tag.mid{background:#fff1d6;color:#8a641d}.risk-tag.high{background:#f8e4e0;color:#a13e35}.decision-banner strong{display:block;font-size:13px;line-height:1.6}.decision-banner p{margin:4px 0 0;color:#777164;font-size:10px;line-height:1.7}.decision-section{margin-top:17px}.decision-section h3{font-size:12px;margin:0 0 9px}.decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.decision-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.decision-metric{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.75);min-width:0}.decision-metric span{display:block;color:#8e877a;font-size:9px}.decision-metric strong{display:block;margin-top:8px;font-size:19px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.decision-metric small{display:block;margin-top:5px;color:#a0998b;font-size:9px;line-height:1.55}.decision-history-list{display:grid;gap:8px}.decision-history-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.65)}.decision-history-item strong{display:block;font-size:11px}.decision-history-item small{display:block;color:#938b7d;font-size:9px;margin-top:5px;line-height:1.6}.decision-history-actions{display:flex;align-items:center;gap:6px}.modal-backdrop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(44,39,30,.35);backdrop-filter:blur(7px)}.modal-backdrop.open{display:flex}.modal{width:min(100%,540px);max-height:min(90vh,850px);overflow:auto;padding:22px;border:1px solid rgba(255,255,255,.93);border-radius:22px;background:#faf9f5;box-shadow:0 25px 90px rgba(38,32,22,.24)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h2{margin:0;font-size:17px}.close{border:0;background:none;color:#8d8576;font-size:23px}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1;min-height:43px}.toast{position:fixed;z-index:50;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:99px;background:#39372f;color:white;font-size:11px;transition:.2s;box-shadow:0 9px 26px rgba(0,0,0,.18);max-width:calc(100% - 32px);white-space:normal;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.file-input{display:none}.mobile-nav{display:none}.storage-note{font-size:9px;color:#9b9385;margin-top:8px;line-height:1.6}
+@media(max-width:1000px){.app{grid-template-columns:205px minmax(0,1fr)}.sidebar{padding-left:13px}.main{padding:25px 22px 50px}.metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.overview-lower{grid-template-columns:1fr}.sim-base{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}.main{padding:18px 14px 100px}.topbar{margin-bottom:17px}.page-heading h1{font-size:22px}.hero-card{padding:20px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric-card{min-height:92px;padding:13px}.metric-card strong{font-size:18px}.overview-lower{grid-template-columns:1fr}.panel-card{padding:16px}.mobile-nav{position:fixed;z-index:20;left:10px;right:10px;bottom:max(9px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:7px;border:1px solid rgba(255,255,255,.92);border-radius:17px;background:rgba(250,248,242,.91);box-shadow:0 8px 32px rgba(62,53,39,.14);backdrop-filter:blur(22px)}.mobile-nav button{border:0;border-radius:11px;background:transparent;color:#847d70;padding:8px 3px;font-size:9px;display:grid;justify-items:center;gap:3px}.mobile-nav button .ico{font-size:16px}.mobile-nav button.active{background:#fff;color:#806d4b}.summary-strip,.asset-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.sim-base{grid-template-columns:repeat(2,minmax(0,1fr))}.decision-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.decision-history-item{grid-template-columns:1fr}.decision-history-actions{justify-content:flex-end}.top-actions{display:none}}
+@media(max-width:420px){.summary-strip{gap:6px}.summary-chip{padding:11px}.summary-chip strong{font-size:15px}.dist-row{grid-template-columns:85px minmax(0,1fr) 72px;gap:7px}.search{min-width:120px}.decision-banner{grid-template-columns:1fr}.risk-tag{justify-self:start}.decision-grid,.decision-grid.three{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+.top-actions{display:flex!important}.milestone-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.confirm-backdrop{z-index:60}.confirm-modal{width:min(100%,400px)}.confirm-message{margin:5px 0 10px;color:#6f685b;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.decision-form .field.hidden{display:none!important}.sim-actions-wrap{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.sim-action{display:flex;justify-content:flex-end}
+@media(max-width:700px){.milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.deep-chart-box{height:260px;min-height:260px}.deep-chart-box canvas{height:240px}}
+
+/* V16：手机与 iPad 优先的统一导航与安全排版 */
+@media(max-width:1200px){
+  .app{display:block;min-height:100vh}
+  .sidebar{display:none!important}
+  .main{padding:20px 18px calc(116px + env(safe-area-inset-bottom))}
+  .mobile-nav{position:fixed;z-index:25;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:760px;margin:0 auto;padding:8px;border:1px solid rgba(255,255,255,.94);border-radius:18px;background:rgba(250,248,242,.94);box-shadow:0 8px 32px rgba(62,53,39,.15);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+  .mobile-nav button{min-width:0;border:0;border-radius:12px;background:transparent;color:#847d70;padding:9px 4px;font-size:10px;display:grid;justify-items:center;gap:4px;touch-action:manipulation}
+  .mobile-nav button .ico{font-size:18px}
+  .mobile-nav button.active{background:#fff;color:#806d4b}
+  .top-actions{display:flex!important;flex-wrap:wrap}
+  .topbar{align-items:flex-start}
+}
+@media(max-width:700px){
+  .main{padding:16px 12px calc(112px + env(safe-area-inset-bottom))}
+  .topbar{gap:10px;flex-wrap:wrap}
+  .page-heading h1{font-size:21px}
+  .top-actions{width:100%;gap:7px}
+  .top-actions button{flex:1}
+  .section-toolbar{align-items:stretch}
+  .toolbar-left,.toolbar-right{width:100%}
+  .toolbar-right>*{min-width:0}
+  .search{min-width:0;flex:1}
+  .summary-strip,.asset-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sim-base{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .decision-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .milestone-table{max-width:100%}
+  .modal-backdrop{padding:10px}
+  .modal{padding:17px;max-height:calc(100dvh - 20px)}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+  .summary-strip,.asset-summary{gap:6px}
+  .summary-chip{padding:10px}
+  .summary-chip strong{font-size:14px}
+  .dist-row{grid-template-columns:78px minmax(0,1fr) 68px;gap:6px}
+  .decision-grid,.decision-grid.three{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .asset-main{gap:8px}
+  .asset-value{font-size:15px}
+}
+@media(min-width:701px) and (max-width:1200px){
+  .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview-lower{grid-template-columns:1fr}
+  .sim-base{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* V17 账本归属与周期展示 */
+.tx-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tx-summary .summary-chip small{display:block;margin-top:4px}
+.tx-summary .summary-chip small .text-btn{padding:0;font-size:9px}
+.loan-panel{margin-top:14px;padding:18px 20px}
+.loan-total-strip{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 12px;margin-bottom:10px;border-radius:12px;background:#f7f5ef;color:#8c8476;font-size:10px}
+.loan-total-strip strong{color:#4d473b;font-size:14px;margin-right:12px}
+.loan-list{display:grid;gap:8px}
+.loan-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.64)}
+.loan-list-main{min-width:0;display:grid;gap:5px}
+.loan-list-main strong{font-size:11px;overflow-wrap:anywhere}
+.loan-list-main small{font-size:9px;color:#8e877a;line-height:1.5}
+.loan-list-actions{display:flex;gap:6px;flex:0 0 auto}
+.asset-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.tx-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.loan-panel{padding:15px}.loan-list-row{align-items:flex-start;flex-direction:column}.loan-list-actions{align-self:flex-end}.asset-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <nav class="nav" aria-label="主导航">
+      <button class="active" data-page="overview"><span class="ico">◈</span>财务总览</button>
+      <button data-page="transactions"><span class="ico">↔</span>收入与支出</button>
+      <button data-page="assets"><span class="ico">▤</span>资产与分配</button>
+      <button data-page="wealth"><span class="ico">⌁</span>财富模拟</button>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="page-heading"><h1 id="pageTitle">财务总览</h1><p id="pageSubtitle">以资产为核心，查看现在拥有的资源。</p></div><div class="top-actions"><input class="file-input" id="importFileInput" type="file" accept="application/json,.json"><button class="soft-btn" id="importBtn" type="button">导入备份</button><button class="soft-btn" id="exportBtn" type="button">导出备份</button></div></header>
+
+    <section class="page active" id="page-overview">
+      <div class="card hero-card"><div class="hero-top"><span class="eyebrow">我的资产</span><button class="privacy-btn" id="privacyBtn">隐藏金额</button></div><div class="hero-label">当前净资产</div><div class="hero-value mono" id="netWorthValue">¥0</div><div class="hero-meta" id="netWorthMeta">总资产减去当前未偿还负债</div></div>
+      <div class="metric-grid">
+        <article class="card metric-card"><span class="label">总资产</span><strong id="totalAssetsValue">¥0</strong><small>可用现金 + 金融投资 + 固定资产</small></article>
+        <article class="card metric-card"><span class="label">可用现金</span><strong id="availableCashValue">¥0</strong><small>现金 + 现金等价物</small></article>
+        <article class="card metric-card"><span class="label">金融投资</span><strong id="financialValue">¥0</strong><small>固收、权益、黄金及另类</small></article>
+        <article class="card metric-card"><span class="label">固定资产</span><strong id="fixedValue">¥0</strong><small>房产、汽车、设备等</small></article>
+      </div>
+      <div class="subline"><span>本月收入<b id="monthIncomeMini">¥0</b></span><span>本月支出<b id="monthExpenseMini">¥0</b></span><span>本月结余<b id="monthSurplusMini">¥0</b></span></div>
+      <div class="overview-lower"><section class="card panel-card"><h2 class="panel-title">资产分布</h2><div class="distribution" id="overviewDistribution"></div></section><section class="card panel-card"><h2 class="panel-title">本月收支</h2><div class="cashflow-mini"><div><span>收入</span><strong id="overviewIncome">¥0</strong></div><div><span>支出</span><strong id="overviewExpense">¥0</strong></div><div><span>结余</span><strong id="overviewSurplus">¥0</strong></div></div><div class="cash-setup"><span id="cashSetupText">现金起点尚未设置</span><button id="setCashBtn">设置现金起点</button></div></section></div>
+      <details class="debt-fold" id="overviewDebtFold"><summary><span>负债 / 分期（附属信息）</span><b id="overviewDebtTotal">¥0　＋</b></summary><div class="debt-fold-content" id="overviewDebtRows"></div></details>
+    </section>
+
+    <section class="page" id="page-transactions">
+      <div class="section-toolbar"><div class="toolbar-left"><div class="segmented" id="periodSwitch"><button class="active" data-period="month">月度</button><button data-period="quarter">季度</button><button data-period="year">年度</button></div><select class="select" id="periodSelect"></select></div><div class="toolbar-right"><select class="select" id="transactionType"><option value="all">全部记录</option><option value="income">收入</option><option value="expense">支出</option></select><input class="search" id="transactionSearch" placeholder="搜索分类或备注"><button class="primary-btn" id="addTransactionBtn">＋ 添加收入 / 支出</button></div></div>
+      <div class="summary-strip tx-summary"><div class="card summary-chip"><span>当前可用现金</span><strong id="txCashBalance">¥0</strong><small><button class="text-btn" id="setCashInTransactions" type="button">设置现金起点</button></small></div><div class="card summary-chip"><span>收入合计</span><strong class="positive" id="txIncomeTotal">¥0</strong></div><div class="card summary-chip"><span>支出合计</span><strong class="negative" id="txExpenseTotal">¥0</strong></div><div class="card summary-chip"><span>本期结余</span><strong id="txSurplusTotal">¥0</strong></div></div>
+      <div class="card table-card"><div class="table-wrap" id="transactionTable"></div></div>
+      <section class="card loan-panel"><div class="section-toolbar"><div><h2 class="panel-title" style="margin:0">负债 / 分期</h2><p class="muted" style="margin:5px 0 0;font-size:10px">在这里统一管理剩余本金和还款计划，并同步财务总览及财富模拟。</p></div><button class="primary-btn" id="addLoanBtn" type="button">＋ 添加负债 / 分期</button></div><div class="loan-total-strip"><span>当前负债</span><strong id="loanTotal">¥0</strong><span>已知月供合计</span><strong id="loanPaymentTotal">¥0</strong></div><div id="loanList" class="loan-list"></div></section>
+    </section>
+
+    <section class="page" id="page-assets">
+      <div class="asset-summary"><div class="summary-chip card"><span>已登记金融及固定资产</span><strong id="assetPageTotal">¥0</strong></div><div class="summary-chip card"><span>金融投资</span><strong id="assetPageFinancial">¥0</strong></div><div class="summary-chip card"><span>固定资产</span><strong id="assetPageFixed">¥0</strong></div></div>
+      <section class="card allocation-card"><div class="section-toolbar"><h2 class="panel-title" style="margin:0">资产分类分布</h2><button class="primary-btn" id="addAssetBtn">＋ 添加资产</button></div><div class="distribution" id="assetDistribution"></div></section>
+      <div class="filters" id="assetFilters"></div><div class="asset-list" id="assetList"></div>
+      
+    </section>
+
+    <section class="page" id="page-wealth">
+      <div class="sim-tabs">
+        <button class="active" data-sim="deep">复利财富模拟</button>
+        <button data-sim="decision">重大购买 / 消费 / 投资决策</button>
+      </div>
+
+      <div class="sim-pane active" id="pane-deep">
+        <section class="card sim-card">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title" style="margin:0">复利财富模拟</h2>
+              <div class="muted" style="font-size:10px;margin-top:5px">以当前真实资产为起点，测算每月投入与复利收益随时间的累积效果</div>
+            </div>
+            <span class="eyebrow">长期资产推演</span>
+          </div>
+          <div class="sim-base" id="deepBaseSummary"></div>
+          <div class="form-grid assumption-grid" id="deepAssumptions">
+            <div class="field"><label>每月收入（元）</label><input id="deepIncome" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>每月生活支出（元）</label><input id="deepExpense" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>每月投资追加（元）</label><input id="deepContribution" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>投资年化收益率（%）</label><input id="deepReturn" type="number" min="-99.9" max="200" step="0.1" value="0"></div>
+            <div class="field"><label>模拟期限</label><select id="deepHorizon"><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option><option value="5" selected>5 年</option><option value="10">10 年</option></select></div>
+          </div>
+          <div class="sim-note" id="deepDataHint">收入和生活支出默认读取最近三个完整自然月的平均值；每月投资追加以实际可用结余为上限。</div>
+          <div class="sim-action sim-actions-wrap">
+            <button class="soft-btn" id="clearDeepDraft" type="button">清空模拟参数</button>
+            <button class="primary-btn" id="runDeep" type="button">保存参数并开始模拟</button>
+          </div>
+        </section>
+        <section class="card sim-card" style="margin-top:12px">
+          <div class="section-toolbar"><h2 class="panel-title" style="margin:0">复利增长曲线</h2><div class="toolbar-right"><div class="segmented" id="deepGranularitySwitch"><button data-gran="month">月度</button><button class="active" data-gran="quarter">季度</button><button data-gran="year">年度</button></div><span class="eyebrow" id="deepResultMeta">等待测算</span></div></div>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:#9b8358"></i>总资产</span>
+            <span><i class="legend-dot" style="background:#78917e"></i>净资产</span>
+            <span><i class="legend-dot" style="background:#8093a1"></i>可动用资金</span>
+            <span><i class="legend-dot" style="background:#ae786f"></i>累计投资收益</span>
+          </div>
+          <div class="chart-box deep-chart-box"><canvas id="deepChart"></canvas></div>
+          <div id="deepMilestones" class="milestone-grid"></div>
+          <div class="sim-note" id="deepMethodNote">保存参数并开始模拟后，这里会显示逐月推演结果及关键年份节点。</div>
+          <div class="table-wrap milestone-table" id="deepResults"><div class="empty">填写参数后，点击“保存参数并开始模拟”。</div></div>
+        </section>
+      </div>
+
+      <div class="sim-pane" id="pane-decision">
+        <section class="card sim-card">
+          <div class="section-toolbar">
+            <div>
+              <h2 class="panel-title" style="margin:0">重大购买 / 消费 / 投资决策</h2>
+              <div class="muted" style="font-size:10px;margin-top:5px">基于当前真实财务基线，评估单笔大额支出对资产、现金流与负债的影响</div>
+            </div>
+            <span class="eyebrow">单次事件测算</span>
+          </div>
+          <div class="sim-base" id="decisionBase"></div>
+          <div class="form-grid decision-form" id="decisionForm" style="margin-top:8px">
+            <div class="field"><label>决策类型</label><select id="decisionType">
+              <option value="car">买车</option><option value="home">买房 / 换房</option><option value="travel">旅行</option><option value="social">应酬 / 聚餐</option><option value="luxury">奢侈品 / 大额购物</option><option value="investment">股票 / 基金投资</option><option value="education">教育 / 培训</option><option value="medical">医疗支出</option><option value="equipment">设备 / 耐用资产</option><option value="other">其他专项支出</option>
+            </select></div>
+            <div class="field"><label>项目名称</label><input id="decisionName" placeholder="例如：购车 / 旅行 / 设备"></div>
+            <div class="field"><label>总金额（元）</label><input id="decisionPrice" type="number" min="0" step="0.01" placeholder="填写项目总额"></div>
+            <div class="field"><label>支付方式</label><select id="decisionPay"><option value="full">一次性全款</option><option value="loan">首付 + 贷款</option><option value="installment">分期付款</option></select></div>
+            <div class="field"><label>一次性费用（元）</label><input id="decisionFees" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>每月额外持有成本（元）</label><input id="decisionRunning" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field hidden" id="decisionDownField"><label>首付 / 自有资金（元）</label><input id="decisionDown" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field hidden" id="decisionRateField"><label>贷款年利率（%）</label><input id="decisionRate" type="number" min="0" max="50" step="0.01" value="0"></div>
+            <div class="field hidden" id="decisionTermField"><label>贷款 / 分期期限（月）</label><input id="decisionTerm" type="number" min="1" max="480" step="1" value="60"></div>
+            <div class="field hidden" id="decisionPaymentField"><label>合同固定月供（元，可留空自动估算）</label><input id="decisionPayment" type="number" min="0" step="0.01" placeholder="留空由系统估算"></div>
+          </div>
+          <div class="sim-note" id="decisionDataHint">一次性全款按 1 年观察现金流；贷款 / 分期按合同期限观察。费用和持有成本会按决策类型提供参考值，也可以自行修改。</div>
+          <div class="sim-actions-wrap sim-action">
+            <button class="soft-btn" id="clearDecisionDraft" type="button">清空决策草稿</button>
+            <button class="primary-btn" id="runDecision" type="button">测算并保存本次决策</button>
+          </div>
+        </section>
+        <section class="card sim-card" style="margin-top:12px">
+          <div class="section-toolbar"><h2 class="panel-title" style="margin:0">本次决策结果</h2><div class="toolbar-right"><div class="segmented" id="decisionGranularitySwitch"><button data-gran="month">月度</button><button class="active" data-gran="quarter">季度</button><button data-gran="year">年度</button></div><span class="eyebrow" id="decisionResultPeriod">等待测算</span></div></div>
+          <div id="decisionResult"><div class="empty">填写项目金额和支付方式后，点击测算。</div></div>
+        </section>
+        <section class="card sim-card" style="margin-top:12px">
+          <div class="section-toolbar"><h2 class="panel-title" style="margin:0">重大决策记录</h2><button class="danger-btn" id="clearDecisionRecords" type="button">清空记录</button></div>
+          <div id="decisionHistory"><div class="empty">暂时没有已保存的决策测算记录。</div></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<nav class="mobile-nav" aria-label="主导航"><button class="active" data-page="overview"><span class="ico">◈</span>财务总览</button><button data-page="transactions"><span class="ico">↔</span>收支</button><button data-page="assets"><span class="ico">▤</span>资产</button><button data-page="wealth"><span class="ico">⌁</span>模拟</button></nav>
+
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">新增记录</h2><button class="close" type="button" id="modalClose" aria-label="关闭">×</button></div><form id="modalForm" novalidate><div id="modalFields"></div><div id="modalError" class="negative" style="font-size:10px;margin-top:9px;min-height:15px"></div><div class="modal-actions"><button type="button" class="soft-btn" id="modalCancel">取消</button><button type="submit" id="modalSaveBtn" class="primary-btn">确认保存</button></div></form></div></div>
+<div class="modal-backdrop confirm-backdrop" id="confirmBackdrop" aria-hidden="true"><div class="modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="modal-head"><h2 id="confirmTitle">确认操作</h2></div><p id="confirmMessage" class="confirm-message"></p><div class="modal-actions"><button type="button" class="soft-btn" id="confirmCancel">取消</button><button type="button" class="danger-btn" id="confirmAccept">确认</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+'use strict';
+const KEY='wealth-os-v17-data';
+const TAB_MARK='__WEALTH_OS_V17_TAB__';
+const LEGACY_TAB_MARKS=['__WEALTH_OS_V16_TAB__','__WEALTH_OS_V15_TAB__'];
+const LEGACY_KEYS=['wealth-os-v16-data','wealth-os-v15-data','wealth-os-v14-data','wealth-os-v13-data','wealth-os-v12-data','wealth-os-v8-data','wealth-os-v7-data','wealth-os-v6-data','wealth-os-v5-data','wealth-os-v4-data','xinle_finance_data_v16','xinle_finance_data_v15','xinle_finance_data_v14','xinle_finance_data_v13','xinle_finance_data_v12','xinle_finance_data_v11','xinle_finance_data_v10','xinle_finance_data_v9','xinle_finance_data_v8'];
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const monthNow=()=>today().slice(0,7);
+const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const uid=()=>`r${Date.now().toString(36)}${Math.random().toString(36).slice(2,9)}`;
+const num=v=>{const x=Number(v);return Number.isFinite(x)?x:0};
+const round=v=>Math.round((num(v)+Number.EPSILON)*100)/100;
+const money=v=>'¥'+num(v).toLocaleString('zh-CN',{minimumFractionDigits:0,maximumFractionDigits:2});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=v=>JSON.parse(JSON.stringify(v));
+const sum=(arr,fn)=>arr.reduce((a,x)=>a+fn(x),0);
+const assetClasses={bond:'固收 / 债券',equity:'权益 / 股票基金',fixed:'房产 / 固定资产',gold:'黄金 / 贵金属',alternative:'加密 / 另类',other:'保险 / 养老金 / 其他'};
+const incomeCats=['工资收入','副业收入','租金收入','股息 / 利息','投资收益','其他收入'];
+const expenseCats=['固定支出','生活支出','交通出行','购物消费','健身健康','学习成长','宠物','旅行娱乐','贷款 / 分期','债务利息','资产购置','其他支出'];
+const colors={cash:'#b79b67',bond:'#7f9b8b',equity:'#8299ad',fixed:'#a98072',gold:'#c7a65f',alternative:'#9a86a7',other:'#a6a092'};
+let storageMode='local',data=null,activePage='overview',activeAssetFilter='all',periodMode='month',selectedPeriod=monthNow(),deepGranularity='quarter',decisionGranularity='quarter',modalState=null,lastDeepResult=null,lastDecisionResult=null,toastTimer=null;
+
+function blankData(){return {version:17,openingCash:null,openingDate:monthNow()+'-01',transactions:[],assets:[],loans:[],simulator:{deep:{inputs:null},decision:{draft:null,records:[]}},settings:{hideAmounts:false}}}
+function normalizeData(raw){
+  const source=raw&&typeof raw==='object'?raw:{};
+  const d={...blankData(),...source};
+  d.version=17;
+  d.transactions=Array.isArray(source.transactions)?source.transactions.map(t=>({...t,id:t.id||uid(),type:t.type==='income'?'income':'expense',date:t.date||today(),amount:Math.max(0,num(t.amount)),category:t.category||(t.type==='income'?'其他收入':'其他支出'),note:String(t.note||'')})):[];
+  const normalizedAssets=Array.isArray(source.assets)?source.assets.map(a=>({...a,id:a.id||uid(),name:a.name||'未命名资产',class:legacyAssetClass(a),value:Math.max(0,num(a.value??a.amount)),status:a.status||'available',expectedReturn:a.expectedReturn===''||a.expectedReturn===undefined?null:(a.expectedReturn===null?null:num(a.expectedReturn)),note:String(a.note||'')})):[];
+  // V16 及更早版本允许把现金类账户录入“资产与分配”。V17 将其迁回现金起点，避免重复计入。
+  const legacyCash=sum(normalizedAssets.filter(a=>a.class==='cash'),a=>a.value);
+  d.openingCash=source.openingCash===null||source.openingCash===undefined?null:num(source.openingCash);
+  d.openingDate=source.openingDate||monthNow()+'-01';
+  if(legacyCash>0){
+    if(d.openingCash===null){d.openingCash=round(legacyCash);d.openingDate=today();}
+    else d.openingCash=round(d.openingCash+legacyCash);
+  }
+  d.assets=normalizedAssets.filter(a=>a.class!=='cash').map(a=>({...a,class:assetClasses[a.class]?a.class:'other'}));
+  d.loans=Array.isArray(source.loans)?source.loans.map(l=>({...l,id:l.id||uid(),name:l.name||'未命名贷款',assetId:l.assetId||'',balance:Math.max(0,num(l.balance)),rate:Math.max(0,num(l.rate)),remainingMonths:l.remainingMonths===''||l.remainingMonths===undefined?null:(l.remainingMonths===null?null:Number(l.remainingMonths)),method:l.method||'manual',customPayment:Math.max(0,num(l.customPayment)),closed:!!l.closed})):[];
+  const sim=source.simulator||{};d.simulator={...sim,deep:{...(sim.deep||{})},decision:{...(sim.decision||{})}};d.simulator.decision.records=Array.isArray(d.simulator.decision.records)?d.simulator.decision.records:[];
+  d.settings={hideAmounts:false,...(source.settings||{})};
+  return d;
+}
+function legacyAssetClass(a){const t=String(a.class||a.category||a.assetClass||a.type||'').toLowerCase(),label=String(a.name||a.note||'');if(['cash','cash_equivalent','cash-equivalent'].includes(t)||/现金|活期|定期|存款|银行卡|货币基金|余额宝|零钱通/.test(t+' '+label))return 'cash';if(['bond','fixed_income'].includes(t)||/债券|固收|国债/.test(t+' '+label))return 'bond';if(['equity','investment','stock','fund'].includes(t)||/股票|基金|权益|etf|指数/.test(t+' '+label))return 'equity';if(['property','vehicle','equipment','noninvestment','noninvestmentasset','fixed'].includes(t)||/房产|住房|汽车|车辆|设备|固定资产|电脑/.test(t+' '+label))return 'fixed';if(['gold','precious'].includes(t)||/黄金|白银|贵金属/.test(t+' '+label))return 'gold';if(['crypto','alternative','cryptoasset'].includes(t)||/比特币|以太坊|加密|虚拟币|另类/.test(t+' '+label))return 'alternative';return 'other'}
+function readTab(){try{const n=String(window.name||'');const mark=[TAB_MARK,...LEGACY_TAB_MARKS].find(x=>n.startsWith(x));if(!mark)return null;const o=JSON.parse(n.slice(mark.length));return typeof o.raw==='string'?o.raw:null}catch{return null}}
+function writeTab(raw){const n=String(window.name||'');let original=n;if(n.startsWith(TAB_MARK)){try{original=JSON.parse(n.slice(TAB_MARK.length)).original||''}catch{original=''}}window.name=TAB_MARK+JSON.stringify({original,raw});if(readTab()!==raw)throw new Error('标签页暂存回读校验失败')}
+function readRaw(key){try{return window.localStorage.getItem(key)}catch{return null}}
+function loadData(){let raw=readRaw(KEY)||readTab();if(raw){try{return normalizeData(JSON.parse(raw))}catch(e){console.warn('当前数据文件无法解析，将尝试旧版数据',e)}}for(const oldKey of LEGACY_KEYS){const oldRaw=readRaw(oldKey);if(!oldRaw)continue;try{const old=JSON.parse(oldRaw);let migrated;if(old.transactions||old.assets||old.loans)migrated=normalizeData(old);else if(old.incomes||old.expenses||old.liabilities){migrated=blankData();migrated.transactions=[...(old.incomes||[]).map(x=>({id:x.id||uid(),type:'income',date:x.date||today(),amount:num(x.amount),category:x.category||'其他收入',note:x.name||x.note||''})),...(old.expenses||[]).map(x=>({id:x.id||uid(),type:'expense',date:x.date||today(),amount:num(x.amount),category:x.category||'其他支出',note:x.name||x.note||''}))];migrated.assets=(old.assets||[]).map(x=>({id:x.id||uid(),name:x.name||'未命名资产',class:legacyAssetClass(x),value:num(x.value??x.amount),status:'available',expectedReturn:null,note:x.note||''}));migrated.loans=(old.liabilities||[]).map(x=>({id:x.id||uid(),name:x.name||'未命名负债',assetId:x.assetId||'',balance:num(x.amount??x.balance),rate:num(x.rate),remainingMonths:null,method:'manual',customPayment:0,closed:false}))}else continue;return migrated}catch(e){console.warn('旧版数据迁移失败',oldKey,e)}}return blankData()}
+let storageFailureReason='';
+function commit(next){
+  let candidate;
+  try{candidate=normalizeData(next)}catch(error){storageFailureReason='数据整理失败：'+(error?.message||'未知错误');storageMode='memory';console.error(error);updateStorageStatus();return false}
+  // 先更新内存，确保当前页面会话中的新增、编辑、删除立即生效。
+  data=candidate;
+  let raw='';
+  try{raw=JSON.stringify(candidate)}catch(error){storageMode='memory';storageFailureReason='数据序列化失败：'+(error?.message||'未知错误');console.error(error);updateStorageStatus();return true}
+  try{
+    window.localStorage.setItem(KEY,raw);
+    if(window.localStorage.getItem(KEY)!==raw)throw new Error('浏览器本地存储回读内容不一致');
+    storageMode='local';storageFailureReason='';
+  }catch(localError){
+    try{writeTab(raw);storageMode='tab';storageFailureReason='本地存储不可用，已改存当前标签页';}
+    catch(tabError){storageMode='memory';storageFailureReason=`本地存储失败：${localError?.message||'权限不足'}；标签页暂存失败：${tabError?.message||'不可用'}`;console.warn('持久化失败，数据仍保留在当前会话内存中',localError,tabError);}
+  }
+  updateStorageStatus();
+  return true;
+}
+function persist(){return commit(data)}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2800)}
+function amount(v){return data.settings.hideAmounts?'••••••':money(v)}
+function updateStorageStatus(){const el=$('storageStatus');if(!el)return;el.textContent=storageMode==='local'?'保存方式：浏览器本地存储（刷新后保留）':storageMode==='tab'?'保存方式：当前标签页暂存（关闭标签页前请导出备份）':'保存方式：仅内存（刷新可能丢失，请立即导出备份）'}
+function activeLoans(){return data.loans.filter(l=>!l.closed&&num(l.balance)>0)}
+function cashBalance(){
+  const start=data.openingCash===null?'0000-01-01':data.openingDate;
+  const cutoff=today();
+  const list=data.transactions.filter(t=>(t.date||'')>=start&&(t.date||'')<=cutoff);
+  const opening=data.openingCash===null?0:num(data.openingCash);
+  return round(opening+sum(list,t=>t.type==='income'?num(t.amount):-num(t.amount)));
+}
+function classTotal(cls){return sum(data.assets.filter(a=>a.class===cls),a=>num(a.value))}
+function debtTotal(){return sum(activeLoans(),l=>num(l.balance))}
+function fixedTotal(){return round(classTotal('fixed')+classTotal('other'))}
+function currentBase(){
+  const cash=cashBalance(),cashMissing=data.openingCash===null,cashPositive=Math.max(0,cash),overdraft=Math.max(0,-cash);
+  const invest=round(classTotal('bond')+classTotal('equity')+classTotal('gold')+classTotal('alternative'));
+  const fixed=fixedTotal(),assets=round(cashPositive+invest+fixed),debt=round(debtTotal()+overdraft);
+  return {cash,cashMissing,overdraft,cashEq:0,invest,fixed,other:0,assets,debt,net:round(assets-debt),liquid:round(cash+invest)};
+}
+function monthTransactions(m){return data.transactions.filter(t=>(t.date||'').slice(0,7)===m)}
+function totalsOf(list){return {income:sum(list.filter(x=>x.type==='income'),x=>num(x.amount)),expense:sum(list.filter(x=>x.type==='expense'),x=>num(x.amount))}}
+function historyAverage(){const months=[],values=[];const now=new Date();for(let i=1;i<=3;i++){const m=monthKey(new Date(now.getFullYear(),now.getMonth()-i,1));months.push(m);const eligible=monthTransactions(m).filter(t=>!(t.type==='expense'&&['贷款 / 分期','债务利息','资产购置'].includes(t.category)));values.push(totalsOf(eligible))}return {income:round(sum(values,x=>x.income)/3),expense:round(sum(values,x=>x.expense)/3),months}}
+function distributionHtml(includeCash=true){const b=currentBase(),rows=[...(includeCash?[['可用现金',Math.max(0,b.cash),colors.cash]]:[]),['固收 / 债券',classTotal('bond'),colors.bond],['权益 / 股票基金',classTotal('equity'),colors.equity],['房产 / 固定资产',classTotal('fixed'),colors.fixed],['黄金 / 贵金属',classTotal('gold'),colors.gold],['加密 / 另类',classTotal('alternative'),colors.alternative],['保险 / 养老金 / 其他',classTotal('other'),colors.other]],total=sum(rows,x=>Math.max(0,x[1]));return rows.filter(x=>x[1]!==0).map(x=>`<div class="dist-row"><span>${x[0]}</span><div class="dist-track"><div class="dist-bar" style="--bar:${x[2]};width:${total>0?Math.max(0,x[1])/total*100:0}%"></div></div><span class="dist-val">${amount(x[1])}</span></div>`).join('')||'<div class="empty">添加金融投资或固定资产后，这里会显示分类分布。</div>'}
+function renderOverview(){const b=currentBase(),m=totalsOf(monthTransactions(monthNow())),sur=round(m.income-m.expense);$('netWorthValue').textContent=amount(b.net);$('totalAssetsValue').textContent=amount(b.assets);$('availableCashValue').textContent=amount(Math.max(0,b.cash));$('financialValue').textContent=amount(b.invest);$('fixedValue').textContent=amount(b.fixed);$('netWorthMeta').textContent=b.cashMissing?'现金起点尚未设置；当前现金按已登记的收支流水估算。':'总资产 − 当前未偿还负债';$('monthIncomeMini').textContent=amount(m.income);$('monthExpenseMini').textContent=amount(m.expense);$('monthSurplusMini').textContent=amount(sur);$('overviewIncome').textContent=amount(m.income);$('overviewExpense').textContent=amount(m.expense);$('overviewSurplus').textContent=amount(sur);$('overviewDistribution').innerHTML=distributionHtml();$('cashSetupText').textContent=b.cashMissing?`现金起点未设置；按已登记流水估算现金：${amount(b.cash)}`:`当前账本现金：${amount(b.cash)}`;$('setCashBtn').textContent=b.cashMissing?'设置现金起点':'调整现金起点';$('overviewDebtTotal').textContent=amount(b.debt)+'　＋';const loans=activeLoans();$('overviewDebtRows').innerHTML=(b.overdraft>0?`<div class="debt-row"><span>现金缺口</span><b>${amount(b.overdraft)}</b></div>`:'')+(loans.length?loans.map(l=>`<div class="debt-row"><span>${esc(l.name)}</span><b>${amount(l.balance)}</b></div>`).join(''):'<div class="muted" style="font-size:10px;padding:8px 0">目前没有未结清贷款。</div>')}
+function periodValueForDate(date,mode=periodMode){
+  const y=String(date||today()).slice(0,4),m=Number(String(date||today()).slice(5,7));
+  if(mode==='month')return `${y}-${String(m).padStart(2,'0')}`;
+  if(mode==='quarter')return `${y}-Q${Math.floor((m-1)/3)+1}`;
+  return y;
+}
+function periodStartDate(value,mode=periodMode){
+  if(mode==='month')return `${value}-01`;
+  if(mode==='quarter'){const [y,q]=value.split('-Q');return `${y}-${String((Number(q)-1)*3+1).padStart(2,'0')}-01`}
+  return `${value}-01-01`;
+}
+function periodMatches(date,value=selectedPeriod,mode=periodMode){return !!date&&periodValueForDate(date,mode)===value}
+function periodLabel(value,mode=periodMode){if(mode==='month')return `${value.slice(0,4)}年${Number(value.slice(5,7))}月`;if(mode==='quarter')return `${value.slice(0,4)}年第${value.slice(-1)}季度`;return `${value}年`}
+function selectedPeriodDefaultDate(){if(periodMatches(today(),selectedPeriod,periodMode))return today();return periodStartDate(selectedPeriod,periodMode)}
+function fillPeriodOptions(){
+  const el=$('periodSelect'),dates=data.transactions.map(t=>t.date).filter(Boolean).concat(data.openingDate?[data.openingDate]:[]),currentYear=new Date().getFullYear();
+  const minDataYear=dates.length?Math.min(...dates.map(d=>Number(d.slice(0,4))).filter(Number.isFinite)):currentYear-3;
+  const minYear=Math.max(currentYear-25,Math.min(currentYear-3,minDataYear));
+  const maxDataYear=dates.length?Math.max(...dates.map(d=>Number(d.slice(0,4))).filter(Number.isFinite)):currentYear;
+  const maxYear=Math.max(currentYear+10,maxDataYear);
+  const values=[];
+  if(periodMode==='month'){
+    for(let y=maxYear;y>=minYear;y--)for(let m=12;m>=1;m--)values.push(`${y}-${String(m).padStart(2,'0')}`);
+  }else if(periodMode==='quarter'){
+    for(let y=maxYear;y>=minYear;y--)for(let q=4;q>=1;q--)values.push(`${y}-Q${q}`);
+  }else{
+    for(let y=maxYear;y>=minYear;y--)values.push(String(y));
+  }
+  if(!values.includes(selectedPeriod))selectedPeriod=periodValueForDate(today(),periodMode);
+  el.innerHTML=values.map(v=>`<option value="${v}" ${v===selectedPeriod?'selected':''}>${periodLabel(v)}</option>`).join('');
+}
+function renderTransactions(){
+  const q=$('transactionSearch').value.trim().toLowerCase(),type=$('transactionType').value;
+  const allPeriod=data.transactions.filter(t=>periodMatches(t.date)),list=allPeriod.filter(t=>type==='all'||t.type===type).filter(t=>!q||`${t.category} ${t.note} ${t.date}`.toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')),tot=totalsOf(allPeriod),b=currentBase();
+  $('txIncomeTotal').textContent=amount(tot.income);$('txExpenseTotal').textContent=amount(tot.expense);$('txSurplusTotal').textContent=amount(tot.income-tot.expense);
+  if($('txCashBalance'))$('txCashBalance').textContent=amount(Math.max(0,b.cash));
+  if($('txPeriodLabel'))$('txPeriodLabel').textContent=periodLabel(selectedPeriod);
+  $('transactionTable').innerHTML=list.length?`<table><thead><tr><th>日期</th><th>类型</th><th>分类</th><th>备注</th><th style="text-align:right">金额</th><th>操作</th></tr></thead><tbody>${list.map(t=>`<tr><td>${esc(t.date||'未设置')}</td><td>${t.type==='income'?'收入':'支出'}</td><td>${esc(t.category)}</td><td>${esc(t.note||'—')}</td><td class="amount ${t.type==='income'?'positive':'negative'}">${t.type==='income'?'+':'−'}${amount(t.amount)}</td><td><div class="row-actions"><button class="text-btn" data-edit-tx="${esc(t.id)}">编辑</button><button class="text-btn delete" data-del-tx="${esc(t.id)}">删除</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">当前筛选条件下没有收支记录。</div>';
+  renderLoans();
+}
+function renderLoans(){
+  const loans=[...data.loans].sort((a,b)=>Number(!!a.closed)-Number(!!b.closed));
+  $('loanList').innerHTML=loans.length?loans.map(l=>{const sch=buildSchedule(l);return `<div class="loan-list-row"><div class="loan-list-main"><strong>${esc(l.name)}</strong><small>${l.closed?'已结清':`剩余本金 ${money(l.balance)}`} · ${l.remainingMonths?`剩余 ${l.remainingMonths} 个月`:'期限未设置'} · ${sch.known?`预计月供 ${money(sch.firstPayment)}`:'月供未设置'}</small></div><div class="loan-list-actions"><button class="text-btn" data-edit-loan="${esc(l.id)}">编辑</button><button class="text-btn delete" data-del-loan="${esc(l.id)}">删除</button></div></div>`}).join(''):'<div class="empty">暂时没有负债或分期记录。可在这里添加贷款本金和还款计划。</div>';
+  if($('loanTotal'))$('loanTotal').textContent=amount(debtTotal());
+  if($('loanPaymentTotal'))$('loanPaymentTotal').textContent=amount(sum(loanSchedules().filter(x=>x.schedule.known),x=>x.schedule.firstPayment));
+}
+function renderAssetCard(a,total){const pct=total>0?a.value/total*100:0;return `<article class="card asset-card"><div class="asset-main"><div><div class="asset-name">${esc(a.name)}</div><span class="asset-type">${assetClasses[a.class]||'其他'}</span></div><div><div class="asset-value">${amount(a.value)}</div><div class="asset-share">占登记资产 ${pct.toFixed(1)}%</div></div></div><div class="asset-meta"><span>${a.status==='available'?'可用 / 可变现':a.status==='locked'?'锁定中':'长期持有'}</span>${a.expectedReturn!==null&&Number.isFinite(Number(a.expectedReturn))?`<span>预期年变化 ${num(a.expectedReturn)}%</span>`:''}</div>${a.note?`<div class="asset-meta">${esc(a.note)}</div>`:''}<div class="asset-actions"><button class="text-btn" data-edit-asset="${esc(a.id)}">编辑资产</button><button class="text-btn delete" data-del-asset="${esc(a.id)}">删除</button></div></article>`}
+function renderAssets(){
+  const b=currentBase(),registered=round(b.invest+b.fixed);
+  $('assetPageTotal').textContent=amount(registered);$('assetPageFinancial').textContent=amount(b.invest);$('assetPageFixed').textContent=amount(b.fixed);
+  $('assetDistribution').innerHTML=distributionHtml(false);
+  $('assetFilters').innerHTML=[['all','全部'],...Object.entries(assetClasses)].map(([k,v])=>`<button class="filter-chip ${activeAssetFilter===k?'active':''}" data-asset-filter="${k}">${k==='all'?'全部':v}</button>`).join('');
+  const list=data.assets.filter(a=>activeAssetFilter==='all'||a.class===activeAssetFilter);
+  $('assetList').innerHTML=list.length?list.map(a=>renderAssetCard(a,registered)).join(''):'<div class="card empty">这个分类还没有资产记录。</div>';
+}
+function showPage(page){activePage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${page}`));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const map={overview:['财务总览','以资产为核心，查看现在拥有的资源。'],transactions:['收入与支出','按月度、季度或年度查看真实收支记录，并统一管理负债 / 分期。'],assets:['资产与分配','管理金融投资与固定资产；现金和负债分别归入收入与支出。'],wealth:['财富模拟','长期复利推演与单次重大决策独立计算。']};$('pageTitle').textContent=map[page][0];$('pageSubtitle').textContent=map[page][1];if(page==='overview')renderOverview();if(page==='transactions'){fillPeriodOptions();renderTransactions()}if(page==='assets')renderAssets();if(page==='wealth'){renderDeepBase();renderDecisionBase()}}
+function showSim(which){document.querySelectorAll('.sim-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.sim===which));document.querySelectorAll('.sim-pane').forEach(p=>p.classList.toggle('active',p.id===`pane-${which}`));if(which==='deep')renderDeepBase();else renderDecisionBase()}
+function renderAll(){renderOverview();fillPeriodOptions();renderTransactions();renderAssets();if(activePage==='wealth'){renderDeepBase();renderDecisionBase()}}
+function field(label,name,value,type='text',placeholder='',full=false){return `<div class="field ${full?'full':''}"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value??'')}" placeholder="${esc(placeholder)}" ${type==='number'?'min="0" step="0.01"':''} ${name==='name'?'required':''}></div>`}
+function selectField(label,name,value,options){return `<div class="field"><label>${label}</label><select name="${name}">${options.map(o=>`<option value="${esc(o[0])}" ${o[0]===value?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`}
+function textareaField(label,name,value='',placeholder=''){return `<div class="field full"><label>${label}</label><textarea name="${name}" placeholder="${esc(placeholder)}">${esc(value)}</textarea></div>`}
+function openModal(kind,item=null,extra={}){modalState={kind,item:item?clone(item):null,extra};$('modalError').textContent='';let title='',body='';if(kind==='transaction'){title=item?'编辑收支记录':'添加收入 / 支出';const t=item?.type||extra.type||'expense',cats=t==='income'?incomeCats:expenseCats;body=`<div class="form-grid">${selectField('类型','type',t,[['income','收入'],['expense','支出']])}${field('发生日期','date',item?.date||extra.date||selectedPeriodDefaultDate(),'date')}${field('金额（元）','amount',item?.amount??'','number','填写金额')}${selectField('分类','category',item?.category||(t==='income'?'工资收入':'其他支出'),cats.map(x=>[x,x]))}${textareaField('备注 / 文字说明','note',item?.note||'','可填写收入来源、用途或其他说明')}</div>`}else if(kind==='asset'){title=item?'编辑资产':'添加资产';body=`<div class="form-grid">${field('资产名称','name',item?.name||'','text','例如：指数基金 / 自住房')}${selectField('资产分类','class',item?.class||'equity',Object.entries(assetClasses).map(([k,v])=>[k,v]))}${field('当前市值（元）','value',item?.value??'','number','填写当前估值')}${selectField('可用状态','status',item?.status||'available',[['available','可用 / 可变现'],['locked','锁定中'],['longterm','长期持有']])}${field('预期年变化率（%）','expectedReturn',item?.expectedReturn??'','number','可留空')}${textareaField('备注 / 文字说明','note',item?.note||'','账户、估价依据或其他说明')}</div><p class="sim-note">这里仅登记金融投资、房产、车辆、设备及其他固定资产。日常现金统一由收入与支出页面的现金起点和流水计算。</p>`}else if(kind==='loan'){title=item?'编辑贷款 / 分期':'添加贷款 / 分期';body=`<div class="form-grid">${field('贷款名称','name',item?.name||'','text','例如：汽车分期')}${field('剩余本金（元）','balance',item?.balance??'','number','当前未偿还金额')}${field('合同年利率（%）','rate',item?.rate??0,'number','没有利息填 0')}${field('剩余还款期数（月）','remainingMonths',item?.remainingMonths??'','number','未知可留空')}${selectField('还款方式','method',item?.method||'annuity',[['annuity','等额本息'],['equalPrincipal','等额本金'],['custom','固定月供'],['manual','只记录余额，暂不估算月供']])}${field('固定月供（元）','customPayment',item?.customPayment??'','number','固定月供方式填写')}${selectField('状态','closed',item?.closed?'yes':'no',[['no','还款中'],['yes','已结清']])}</div><p class="sim-note">不知道贷款期限或月供时，可以先只登记剩余本金；模拟器会提示未纳入月供预测，不会擅自估算。</p>`}else if(kind==='cash'){title='设置现金起点';body=`<div class="form-grid">${field('当前现金及银行账户合计（元）','cash',data.openingCash??'','number','银行卡、支付账户与手头现金')}${field('起始日期','date',data.openingDate||today(),'date')}</div><p class="sim-note">填写当前真实现金余额。起始日期之后的流水会自动增减现金。已经存在的历史流水不要重复录入到起点前。</p>`}$('modalTitle').textContent=title;$('modalFields').innerHTML=body;$('modalBackdrop').classList.add('open');$('modalBackdrop').setAttribute('aria-hidden','false');const typeSelect=$('modalFields').querySelector('[name=type]');if(typeSelect)typeSelect.addEventListener('change',()=>{const cat=$('modalFields').querySelector('[name=category]'),opts=typeSelect.value==='income'?incomeCats:expenseCats,old=cat.value;cat.innerHTML=opts.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');cat.value=opts.includes(old)?old:opts[0]});setTimeout(()=>$('modalFields').querySelector('input,textarea,select')?.focus(),30)}
+function closeModal(){$('modalBackdrop').classList.remove('open');$('modalBackdrop').setAttribute('aria-hidden','true');$('modalFields').innerHTML='';$('modalError').textContent='';modalState=null}
+function saveToast(message){const suffix=storageMode==='memory'?`；当前会话内已生效，但未能持久保存。${storageFailureReason||'请立即导出备份。'}`:storageMode==='tab'?'（已暂存于当前标签页；关闭前请导出备份）':'（已保存）';toast(message+suffix)}
+let modalSaving=false;
+function submitModal(e){
+  if(e?.preventDefault)e.preventDefault();
+  if(e?.stopPropagation)e.stopPropagation();
+  if(!modalState||modalSaving)return;
+  modalSaving=true;
+  try{
+    const {kind,item}=modalState,form=$('modalForm');
+    if(!form)throw new Error('录入表单不存在，请关闭弹窗后重新打开');
+    const values=Object.fromEntries(new FormData(form)),next=clone(data);let message='';
+    if(kind==='cash'){
+      const cash=Number(values.cash);if(!Number.isFinite(cash)||cash<0||!values.date){$('modalError').textContent='请填写有效的现金金额和起始日期。';return}
+      next.openingCash=round(cash);next.openingDate=values.date;message='现金起点已保存';
+    }else if(kind==='transaction'){
+      const amountValue=Number(values.amount);if(!values.date||!Number.isFinite(amountValue)||amountValue<=0){$('modalError').textContent='请填写有效日期和大于 0 的金额。';return}
+      if(!['income','expense'].includes(values.type)){$('modalError').textContent='请选择收入或支出类型。';return}
+      const categories=values.type==='income'?incomeCats:expenseCats;
+      const rec={id:item?.id||uid(),type:values.type,date:values.date,amount:round(amountValue),category:categories.includes(values.category)?values.category:categories[0],note:String(values.note||'').trim()};
+      const i=next.transactions.findIndex(x=>x.id===rec.id);if(i>=0)next.transactions[i]=rec;else next.transactions.push(rec);message=item?'收支记录已更新':'收支记录已新增';
+    }else if(kind==='asset'){
+      const value=Number(values.value),ret=String(values.expectedReturn??'').trim();if(!String(values.name||'').trim()||!Number.isFinite(value)||value<0||(ret!==''&&!Number.isFinite(Number(ret)))){$('modalError').textContent='请填写资产名称、有效市值；年变化率可以留空。';return}
+      const rec={id:item?.id||uid(),name:values.name.trim(),class:assetClasses[values.class]?values.class:'other',value:round(value),status:values.status||'available',expectedReturn:ret===''?null:Number(ret),note:String(values.note||'').trim()};
+      const i=next.assets.findIndex(x=>x.id===rec.id);if(i>=0)next.assets[i]=rec;else next.assets.push(rec);message=item?'资产已更新':'资产已新增';
+    }else if(kind==='loan'){
+      const balance=Number(values.balance),rate=Number(values.rate||0),months=String(values.remainingMonths??'').trim()===''?null:Number(values.remainingMonths);
+      if(!String(values.name||'').trim()||!Number.isFinite(balance)||balance<0||!Number.isFinite(rate)||rate<0||(months!==null&&(!Number.isInteger(months)||months<1||months>480))||!Number.isFinite(Number(values.customPayment||0))||Number(values.customPayment||0)<0){$('modalError').textContent='请检查贷款名称、本金、利率、还款期数和固定月供。';return}
+      const rec={id:item?.id||uid(),name:values.name.trim(),assetId:item?.assetId||'',balance:round(balance),rate:round(rate),remainingMonths:months,method:values.method||'manual',customPayment:round(Number(values.customPayment)||0),closed:values.closed==='yes'||balance===0};
+      const i=next.loans.findIndex(x=>x.id===rec.id);if(i>=0)next.loans[i]=rec;else next.loans.push(rec);message=item?'贷款记录已更新':'贷款记录已新增';
+    }else{throw new Error('无法识别当前录入类型，请关闭弹窗后重试')}
+    if(!commit(next))throw new Error(storageFailureReason||'数据提交失败');
+    closeModal();renderAll();saveToast(message);
+  }catch(error){
+    console.error('表单保存失败',error);
+    const message=error?.message||'未知错误';
+    if($('modalError'))$('modalError').textContent='保存失败：'+message;
+    toast('保存失败：'+message);
+  }finally{modalSaving=false}
+}
+function closeConfirm(){ $('confirmBackdrop').classList.remove('open');$('confirmBackdrop').setAttribute('aria-hidden','true');pendingConfirmAction=null; }
+let pendingConfirmAction=null;
+function askConfirm(title,message,action,acceptLabel='确认'){$('confirmTitle').textContent=title;$('confirmMessage').textContent=message;$('confirmAccept').textContent=acceptLabel;pendingConfirmAction=action;$('confirmBackdrop').classList.add('open');$('confirmBackdrop').setAttribute('aria-hidden','false')}
+function deleteRecord(kind,id){
+  const lists={tx:data.transactions,asset:data.assets,loan:data.loans,decision:data.simulator.decision.records||[]},list=lists[kind];if(!list)return;const item=list.find(x=>x.id===id);if(!item)return;
+  const label=item.name||item.note||item.category||'这条记录';
+  askConfirm('确认删除',`确定删除「${label}」吗？\n删除后相关列表、总览和模拟基准会立即更新。`,()=>{
+    const next=clone(data);
+    if(kind==='tx')next.transactions=next.transactions.filter(x=>x.id!==id);
+    if(kind==='asset'){next.assets=next.assets.filter(x=>x.id!==id);next.loans=next.loans.map(l=>l.assetId===id?{...l,assetId:''}:l)}
+    if(kind==='loan')next.loans=next.loans.filter(x=>x.id!==id);
+    if(kind==='decision')next.simulator.decision.records=next.simulator.decision.records.filter(x=>x.id!==id);
+    commit(next);if(kind==='decision'){if(lastDecisionResult?.recordId===id){lastDecisionResult=null;$('decisionResult').innerHTML='<div class="empty">这条决策记录已删除。</div>'}renderDecisionHistory()}else renderAll();saveToast('记录已删除');
+  },'确认删除');
+}
+function calcPayment(principal,rate,months){if(principal<=0||!months)return 0;const r=rate/1200;if(r===0)return round(principal/months);const f=Math.pow(1+r,months);return round(principal*r*f/(f-1))}
+function buildSchedule(loan){const p=num(loan.balance),rate=num(loan.rate),n=Number(loan.remainingMonths);if(p<=0||!Number.isInteger(n)||n<=0||loan.method==='manual')return {rows:[],firstPayment:0,totalPayment:0,totalInterest:0,known:false};let bal=p,total=0,intTotal=0;const rows=[],regular=loan.method==='custom'?num(loan.customPayment):calcPayment(p,rate,n);for(let i=1;i<=n&&bal>.005;i++){const interest=round(bal*rate/1200);let principal=loan.method==='equalPrincipal'?Math.min(bal,i===n?bal:round(p/n)):Math.min(bal,Math.max(0,round(regular-interest)));if(loan.method==='custom'&&regular<=interest)return {rows:[],firstPayment:0,totalPayment:0,totalInterest:0,known:false};const payment=round(principal+interest);bal=round(Math.max(0,bal-principal));rows.push({payment,principal,interest,balance:bal});total=round(total+payment);intTotal=round(intTotal+interest)}return {rows,firstPayment:rows[0]?.payment||0,totalPayment:total,totalInterest:intTotal,known:rows.length>0}}
+function loanSchedules(){return activeLoans().map(loan=>({loan,schedule:buildSchedule(loan)}))}
+function deepDefaults(){const h=historyAverage();return {income:h.income,expense:h.expense,contribution:0,returnRate:0,horizon:5}}
+function readDeepInputs(){const val=id=>{const raw=$(id).value;return raw===''?0:Number(raw)};return {income:val('deepIncome'),expense:val('deepExpense'),contribution:val('deepContribution'),returnRate:val('deepReturn'),horizon:val('deepHorizon')}}
+function validDeep(p){return ['income','expense','contribution'].every(k=>Number.isFinite(p[k])&&p[k]>=0)&&Number.isFinite(p.returnRate)&&p.returnRate>-100&&p.returnRate<=200&&[1,2,3,5,10].includes(p.horizon)}
+function renderDeepBase(){
+  const b=currentBase(),h=historyAverage(),payment=sum(loanSchedules().filter(x=>x.schedule.known),x=>x.schedule.firstPayment);
+  $('deepBaseSummary').innerHTML=[['当前总资产',money(b.assets)],['当前净资产',money(b.net)],['当前可动用资金',money(b.liquid)],['当前负债',money(b.debt)],['近三个月均收入',money(h.income)],['近三个月均支出',money(h.expense)],['现有贷款月供',money(payment)],['历史样本',h.months.map(x=>x.slice(5)+'月').join('、')]].map(x=>`<div class="summary-chip"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+  const defaults=deepDefaults(),saved=data.simulator.deep.inputs||{},ids={income:'deepIncome',expense:'deepExpense',contribution:'deepContribution',returnRate:'deepReturn',horizon:'deepHorizon'};
+  for(const [k,id] of Object.entries(ids)){const el=$(id);if(el&&document.activeElement!==el)el.value=saved[k]??defaults[k]}
+  $('deepDataHint').textContent=(h.income===0&&h.expense===0?'近三个月没有完整收支记录，月均收入和支出暂按 ¥0 计算。请先录入真实收支。':'收入和生活支出默认读取最近三个完整自然月的平均值。')+(b.cashMissing?' 现金起点尚未设置，当前模拟会按已登记流水估算现金，并提示基线尚不完整。':' 每月投资追加不会超过扣除生活支出和已知贷款月供后的实际现金结余。');
+}
+function consume(state,amountValue){let need=Math.max(0,num(amountValue));const cashPart=Math.min(Math.max(0,state.cash),need);state.cash=round(state.cash-cashPart);need=round(need-cashPart);const investPart=Math.min(Math.max(0,state.invest),need);state.invest=round(state.invest-investPart);need=round(need-investPart);if(need>.005)state.cash=round(state.cash-need);return round(need)}
+function runDeepModel(p){
+  const b=currentBase(),state={cash:round(b.cash),invest:round(b.invest),fixed:round(b.fixed)},startingInvestment=round(b.invest);
+  const loans=loanSchedules().map(x=>({loan:x.loan,balance:num(x.loan.balance),schedule:x.schedule}));
+  const months=p.horizon*12,snapshots=[];let cumIncome=0,cumExpense=0,cumDebtPayments=0,cumContribution=0,cumInvestmentEarnings=0,firstDry=null;
+  const snapshot=month=>{const loanDebt=sum(loans,x=>x.balance),overdraft=Math.max(0,-state.cash),assets=round(Math.max(0,state.cash)+state.invest+state.fixed),debt=round(loanDebt+overdraft),liquid=round(state.cash+state.invest);return {month,cash:round(state.cash),investment:round(state.invest),fixed:round(state.fixed),assets,debt,net:round(assets-debt),liquid,cumIncome:round(cumIncome),cumExpense:round(cumExpense),cumDebtPayments:round(cumDebtPayments),cumContribution:round(cumContribution),investmentEarnings:round(cumInvestmentEarnings),cumCashflow:round(cumIncome-cumExpense-cumDebtPayments)}};
+  snapshots.push(snapshot(0));const monthlyRate=Math.pow(1+p.returnRate/100,1/12)-1;
+  for(let month=1;month<=months;month++){
+    const income=round(p.income),expense=round(p.expense),planned=round(p.contribution),gain=round(state.invest*monthlyRate);
+    state.invest=round(state.invest+gain);cumInvestmentEarnings=round(cumInvestmentEarnings+gain);
+    state.cash=round(state.cash+income);cumIncome=round(cumIncome+income);
+    consume(state,expense);cumExpense=round(cumExpense+expense);
+    let paidThisMonth=0;
+    for(const item of loans){
+      if(item.balance<=.005||!item.schedule.known)continue;
+      const row=item.schedule.rows[month-1];if(!row)continue;
+      const due=num(row.payment),available=Math.max(0,state.cash+state.invest),paid=Math.min(due,available),interest=round(item.balance*num(item.loan.rate)/1200);
+      if(paid>0)consume(state,paid);
+      item.balance=round(Math.max(0,item.balance+interest-paid));paidThisMonth=round(paidThisMonth+paid);
+    }
+    cumDebtPayments=round(cumDebtPayments+paidThisMonth);
+    const actualContribution=Math.min(planned,Math.max(0,state.cash));
+    if(actualContribution>0){state.cash=round(state.cash-actualContribution);state.invest=round(state.invest+actualContribution);cumContribution=round(cumContribution+actualContribution)}
+    if(state.cash+state.invest<=.005&&firstDry===null)firstDry=month;
+    snapshots.push(snapshot(month));
+  }
+  return {snapshots,final:snapshots[snapshots.length-1],firstDry,base:b,inputs:p,startingInvestment,unknownLoanCount:loans.filter(x=>!x.schedule.known&&x.balance>0).length};
+}
+function drawLineChart(canvasId,series,totalMonths,opts={}){
+  const canvas=$(canvasId);if(!canvas)return;
+  const width=Math.max(320,canvas.clientWidth||700),height=opts.height||245,dpr=window.devicePixelRatio||1;
+  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+  const c=canvas.getContext('2d');if(!c)return;
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,width,height);
+  const reference=series[0]?.values||[];
+  const suppliedMonths=Array.isArray(opts.sampleMonths)&&opts.sampleMonths.length===reference.length?opts.sampleMonths:null;
+  const sampleMonths=suppliedMonths||reference.map((_,i)=>i);
+  const allValues=series.flatMap(line=>line.values),min=Math.min(0,...allValues),max=Math.max(1,...allValues);
+  const pad={l:66,r:14,t:18,b:36},plotW=width-pad.l-pad.r,plotH=height-pad.t-pad.b;
+  const x=month=>pad.l+plotW*month/Math.max(1,totalMonths),y=value=>pad.t+(max-value)/(max-min||1)*plotH;
+  const pointX=index=>x(sampleMonths[index]??index);
+  c.font='10px sans-serif';c.textBaseline='middle';c.fillStyle='#8e877b';c.strokeStyle='rgba(80,70,52,.14)';
+  for(let i=0;i<=4;i++){
+    const value=min+(max-min)*i/4,yy=y(value);
+    c.beginPath();c.moveTo(pad.l,yy);c.lineTo(width-pad.r,yy);c.stroke();c.fillText(money(value),4,yy);
+  }
+  const gran=opts.granularity||'year';
+  let interval;
+  if(gran==='month')interval=totalMonths<=24?3:totalMonths<=60?6:12;
+  else if(gran==='quarter')interval=totalMonths<=36?3:totalMonths<=60?6:12;
+  else interval=totalMonths<=36?12:24;
+  const ticks=[];for(let m=0;m<=totalMonths;m+=interval)ticks.push(m);if(ticks[ticks.length-1]!==totalMonths)ticks.push(totalMonths);
+  for(const month of ticks){
+    const xx=x(month);c.beginPath();c.moveTo(xx,pad.t);c.lineTo(xx,height-pad.b);c.strokeStyle='rgba(80,70,52,.07)';c.stroke();c.fillStyle='#8e877b';c.textAlign='center';
+    let label='当前';
+    if(month>0){if(gran==='month')label=`${month}月`;else if(gran==='quarter'&&month%3===0)label=`${month/3}季度`;else if(gran==='year'&&month%12===0)label=`${month/12}年`;else label=`${month}月`}
+    c.fillText(label,Math.max(pad.l+2,Math.min(width-pad.r-2,xx)),height-15);
+  }
+  (opts.keyMonths||[]).forEach(month=>{
+    if(month<=0||month>totalMonths)return;
+    const index=sampleMonths.indexOf(month);if(index<0)return;
+    const line=series[0],value=line?.values?.[index];if(!Number.isFinite(value))return;
+    const xx=x(month);c.beginPath();c.moveTo(xx,pad.t);c.lineTo(xx,height-pad.b);c.setLineDash([3,4]);c.strokeStyle='rgba(182,154,101,.30)';c.stroke();c.setLineDash([]);
+    c.beginPath();c.arc(xx,y(value),3.5,0,Math.PI*2);c.fillStyle=line.color;c.fill();
+  });
+  series.forEach(line=>{
+    c.beginPath();line.values.forEach((value,index)=>index?c.lineTo(pointX(index),y(value)):c.moveTo(pointX(index),y(value)));
+    c.strokeStyle=line.color;c.lineWidth=line.width||2;c.setLineDash(line.dash?[5,4]:[]);c.stroke();c.setLineDash([]);
+  });
+  if(opts.firstDry!==undefined&&opts.firstDry!==null&&opts.firstDry<=totalMonths){
+    const line=series.find(item=>item.markerTarget)||series[series.length-1];
+    let lower=0;while(lower<sampleMonths.length-1&&sampleMonths[lower+1]<opts.firstDry)lower++;
+    const upper=Math.min(sampleMonths.length-1,lower+1),m0=sampleMonths[lower]??0,m1=sampleMonths[upper]??m0,v0=line?.values?.[lower]??0,v1=line?.values?.[upper]??v0;
+    const ratio=m1===m0?0:(opts.firstDry-m0)/(m1-m0),value=v0+(v1-v0)*ratio,xx=x(opts.firstDry);
+    c.beginPath();c.arc(xx,y(value),4,0,Math.PI*2);c.fillStyle='#ae665d';c.fill();c.fillStyle='#9e5c53';c.textAlign='left';c.fillText('首次见底',Math.min(width-62,xx+6),Math.max(12,y(value)-10));
+  }
+  if(opts.markPayment){
+    const line=series[opts.paymentSeriesIndex||0],value=line?.values?.[0]??0;
+    c.beginPath();c.arc(x(0),y(value),4,0,Math.PI*2);c.fillStyle='#b69a65';c.fill();c.fillStyle='#887047';c.textAlign='left';c.fillText('首期付款',Math.min(width-62,x(0)+7),Math.max(12,y(value)-10));
+  }
+  c.textAlign='left';c.textBaseline='alphabetic';
+}
+function rowsForGranularity(snapshots,granularity){
+  const step=granularity==='month'?1:granularity==='quarter'?3:12;
+  const rows=snapshots.filter(x=>x.month===0||x.month%step===0);
+  const last=snapshots[snapshots.length-1];if(rows[rows.length-1]?.month!==last.month)rows.push(last);
+  return rows;
+}
+function periodPointLabel(month,granularity){if(month===0)return '当前';if(granularity==='month')return `第 ${month} 个月`;if(granularity==='quarter')return month%3===0?`第 ${month/3} 季度`:`第 ${month} 个月`;return month%12===0?`第 ${month/12} 年`:`第 ${month} 个月`}
+function renderDeepResult(r){
+  const rows=rowsForGranularity(r.snapshots,deepGranularity),months=rows.map(x=>x.month);
+  $('deepResults').innerHTML=`<table><thead><tr><th>时间节点</th><th>总资产</th><th>净资产</th><th>累计投资收益</th><th>可动用资金</th><th>累计投资追加</th><th>累计收支差</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${periodPointLabel(x.month,deepGranularity)}</td><td class="amount">${money(x.assets)}</td><td class="amount">${money(x.net)}</td><td class="amount">${money(x.investmentEarnings)}</td><td class="amount">${money(x.liquid)}</td><td class="amount">${money(x.cumContribution)}</td><td class="amount">${money(x.cumCashflow)}</td></tr>`).join('')}</tbody></table>`;
+  const targets=[1,2,3,5,10];$('deepMilestones').innerHTML=targets.map(year=>{const r0=year<=r.inputs.horizon?r.snapshots[year*12]:null;return `<div class="milestone-item"><span>第 ${year} 年</span>${r0?`<strong>${money(r0.assets)}</strong><small>净资产 ${money(r0.net)}<br>投资收益 ${money(r0.investmentEarnings)}<br>可动用 ${money(r0.liquid)}<br>累计收支差 ${money(r0.cumCashflow)}</small>`:'<strong class="muted">期限外</strong><small>本次选择的模拟期限未覆盖该节点</small>'}</div>`}).join('');
+  $('deepResultMeta').textContent=`${r.inputs.horizon} 年 · ${deepGranularity==='month'?'月度':deepGranularity==='quarter'?'季度':'年度'}节点`;
+  $('deepMethodNote').textContent=`累计收入 ${money(r.final.cumIncome)}，累计生活支出 ${money(r.final.cumExpense)}，已还贷款 ${money(r.final.cumDebtPayments)}，实际投资追加 ${money(r.final.cumContribution)}，累计投资收益 ${money(r.final.investmentEarnings)}。${r.firstDry===null?'预测期内可动用资金未归零。':`可动用资金在第 ${r.firstDry} 个月首次归零。`}${r.unknownLoanCount?`另有 ${r.unknownLoanCount} 笔贷款缺少还款计划，未计入月供。`:''}${r.base.cashMissing?'现金起点尚未设置，现金余额按已登记流水估算，请完善现金起点。':''}`;
+  drawLineChart('deepChart',[{values:rows.map(x=>x.assets),color:'#9b8358',width:2.5},{values:rows.map(x=>x.net),color:'#78917e'},{values:rows.map(x=>x.liquid),color:'#8093a1'},{values:rows.map(x=>x.investmentEarnings),color:'#ae786f'}],r.inputs.horizon*12,{height:250,keyMonths:[12,24,36,60,120],sampleMonths:months,granularity:deepGranularity});
+}
+function runDeep(){const p=readDeepInputs();if(!validDeep(p)){toast('请检查输入：金额不能为负数，年化收益率必须大于 -100%。');return}const next=clone(data);next.simulator.deep={...(next.simulator.deep||{}),inputs:p};commit(next);lastDeepResult=runDeepModel(p);renderDeepResult(lastDeepResult);saveToast('复利财富模拟完成，参数已保存')}
+function clearDeep(){askConfirm('清空模拟参数','确定清空复利财富模拟的假设参数和本次结果吗？真实账本数据不会改变。',()=>{const next=clone(data);next.simulator.deep={inputs:null};commit(next);lastDeepResult=null;renderDeepBase();$('deepResults').innerHTML='<div class="empty">模拟参数已清空，重新填写后可再次测算。</div>';$('deepMilestones').innerHTML='';$('deepMethodNote').textContent='保存参数并开始模拟后，这里会显示逐月推演结果及关键年份节点。';$('deepResultMeta').textContent='等待测算';toast('模拟参数已清空')},'确认清空')}
+const decisionNames={car:'买车',home:'买房 / 换房',travel:'旅行',social:'应酬 / 聚餐',luxury:'奢侈品 / 大额购物',investment:'股票 / 基金投资',equipment:'设备 / 耐用资产',education:'教育 / 培训',medical:'医疗支出',other:'其他专项支出'};
+const decisionDefaults={
+  car:{fees:6000,running:900,rate:4.5,term:60,change:-12},home:{fees:15000,running:1500,rate:3.5,term:240,change:1.5},
+  travel:{fees:0,running:0,rate:0,term:12,change:0},social:{fees:0,running:0,rate:0,term:6,change:0},luxury:{fees:0,running:0,rate:0,term:12,change:0},
+  investment:{fees:0,running:0,rate:0,term:12,change:0},equipment:{fees:500,running:100,rate:4.5,term:24,change:-15},education:{fees:0,running:0,rate:0,term:12,change:0},medical:{fees:0,running:0,rate:0,term:12,change:0},other:{fees:0,running:0,rate:0,term:12,change:0}
+};
+function applyDecisionDefaults(){const x=decisionDefaults[$('decisionType').value]||decisionDefaults.other;$('decisionFees').value=x.fees;$('decisionRunning').value=x.running;$('decisionRate').value=x.rate;$('decisionTerm').value=x.term;}
+function updateDecisionHint(){const b=currentBase(),h=historyAverage(),warnings=[];if(h.income===0&&h.expense===0)warnings.push('近三个月没有完整收支记录，平均收入和支出暂按 ¥0 计算，请先录入真实收支');if(b.cashMissing)warnings.push('现金起点尚未设置，首期资金评估可能不完整，请先设置现金起点');const mode=$('decisionPay').value==='full'?'一次性全款按 1 年作为观察周期，不显示贷款字段，也不需要重复填写首付。':'贷款 / 分期按合同期限作为观察周期；留空合同月供时，系统按贷款金额、年利率和期限估算等额本息月供。';$('decisionDataHint').textContent=(warnings.length?warnings.join('；')+'。':'财务基线已读取当前账本。')+' '+mode+'费用和持有成本可按项目情况修改。'}
+function updatePayFields(){const financed=$('decisionPay').value!=='full';['decisionDownField','decisionRateField','decisionTermField','decisionPaymentField'].forEach(id=>$(id).classList.toggle('hidden',!financed));$('decisionDown').required=financed;if(!financed){$('decisionDown').value='0';$('decisionPayment').value=''}updateDecisionHint()}
+function readDecisionDraft(){return {type:$('decisionType').value,name:$('decisionName').value,price:$('decisionPrice').value,pay:$('decisionPay').value,fees:$('decisionFees').value,running:$('decisionRunning').value,down:$('decisionDown').value,rate:$('decisionRate').value,term:$('decisionTerm').value,payment:$('decisionPayment').value}}
+function saveDecisionDraft(){const next=clone(data);next.simulator.decision={...(next.simulator.decision||{}),draft:readDecisionDraft(),records:next.simulator.decision?.records||[]};commit(next)}
+function restoreDecisionDraft(){const d=data.simulator.decision.draft;if(!d){$('decisionType').value='car';applyDecisionDefaults();updatePayFields();return}for(const [k,id] of Object.entries({type:'decisionType',name:'decisionName',price:'decisionPrice',pay:'decisionPay',fees:'decisionFees',running:'decisionRunning',down:'decisionDown',rate:'decisionRate',term:'decisionTerm',payment:'decisionPayment'}))if(d[k]!==undefined)$(id).value=d[k];updatePayFields()}
+function renderDecisionBase(){const b=currentBase(),h=historyAverage();$('decisionBase').innerHTML=[['当前净资产',money(b.net)],['当前可动用资金',money(b.liquid)],['当前金融投资',money(b.invest)],['当前负债',money(b.debt)],['近三个月均收入',money(h.income)],['近三个月均支出',money(h.expense)]].map(x=>`<div class="summary-chip"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');restoreDecisionDraft();updateDecisionHint();renderDecisionHistory()}
+function parseDecision(){
+  const val=id=>{const raw=$(id).value.trim();return raw===''?0:Number(raw)},type=$('decisionType').value,pay=$('decisionPay').value,price=val('decisionPrice'),fees=val('decisionFees'),down=pay==='full'?price:val('decisionDown'),rate=pay==='full'?0:val('decisionRate'),term=pay==='full'?0:Math.floor(val('decisionTerm')),customPayment=pay==='full'?0:val('decisionPayment'),loanPrincipal=pay==='full'?0:Math.max(0,price-down),upfront=(pay==='full'?price:down)+fees,method=customPayment>0?'custom':'annuity',history=historyAverage(),observationMonths=pay==='full'?12:term;
+  let schedule={rows:[],firstPayment:0,totalPayment:0,totalInterest:0,known:true};if(loanPrincipal>0)schedule=buildSchedule({balance:loanPrincipal,rate,remainingMonths:term,method,customPayment});
+  const defaults=decisionDefaults[type]||decisionDefaults.other,assetClass=type==='investment'?'investment':['car','home','equipment'].includes(type)?'fixed':'consumption';
+  return {type,typeName:decisionNames[type]||'专项支出',pay,name:$('decisionName').value.trim(),price,fees,down,upfront,loanPrincipal,term,rate,method,customPayment,running:val('decisionRunning'),observationMonths,assetChange:defaults.change,history,schedule,assetClass};
+}
+function simulateDecision(s,withDecision){
+  const b=currentBase(),h=s.history,state={cash:round(b.cash),invest:round(b.invest),fixed:round(b.fixed),purchaseFixed:0};
+  const existing=loanSchedules().map(x=>({loan:x.loan,balance:num(x.loan.balance),schedule:x.schedule}));let gap=0;
+  if(withDecision){gap=Math.max(0,s.upfront-Math.max(0,state.cash+state.invest));consume(state,s.upfront);if(s.assetClass==='fixed')state.purchaseFixed=s.price;if(s.assetClass==='investment')state.invest=round(state.invest+s.price)}
+  const newLoan=withDecision&&s.loanPrincipal>0?{loan:{rate:s.rate},balance:s.loanPrincipal,schedule:s.schedule}:null,loans=newLoan?[...existing,newLoan]:existing,months=s.observationMonths,snapshots=[];
+  let cumIncome=0,cumExpense=0,cumPaid=0,firstDry=(withDecision&&state.cash+state.invest<=.005)?0:null,firstDebtMiss=null,firstLivingMiss=null;
+  const snap=month=>{const debt=round(sum(loans,x=>x.balance)+Math.max(0,-state.cash)),assets=round(Math.max(0,state.cash)+state.invest+state.fixed+state.purchaseFixed),liquid=round(state.cash+state.invest);return {month,cash:round(state.cash),invest:round(state.invest),fixed:round(state.fixed+state.purchaseFixed),assets,debt,net:round(assets-debt),liquid,cumIncome:round(cumIncome),cumExpense:round(cumExpense),cumPaid:round(cumPaid)}};
+  snapshots.push(snap(0));
+  const depreciation=Math.pow(1+s.assetChange/100,1/12)-1;
+  for(let month=1;month<=months;month++){
+    state.cash=round(state.cash+h.income);cumIncome=round(cumIncome+h.income);
+    const baseExpense=h.expense,extra=withDecision?s.running:0,shortLiving=consume(state,baseExpense+extra);cumExpense=round(cumExpense+baseExpense+extra);if(shortLiving>.005&&firstLivingMiss===null)firstLivingMiss=month;
+    let paidMonth=0;
+    for(const loan of loans){if(loan.balance<=.005||!loan.schedule.known)continue;const row=loan.schedule.rows[month-1];if(!row)continue;const due=num(row.payment),available=Math.max(0,state.cash+state.invest),paid=Math.min(due,available),interest=round(loan.balance*num(loan.loan.rate)/1200);if(paid>0)consume(state,paid);loan.balance=round(Math.max(0,loan.balance+interest-paid));paidMonth=round(paidMonth+paid);if(paid+.005<due&&firstDebtMiss===null)firstDebtMiss=month;}
+    cumPaid=round(cumPaid+paidMonth);if(withDecision&&s.assetClass==='fixed'&&state.purchaseFixed>0)state.purchaseFixed=round(state.purchaseFixed*(1+depreciation));
+    if(state.cash+state.invest<=.005&&firstDry===null)firstDry=month;snapshots.push(snap(month));
+  }
+  return {snapshots,final:snapshots[snapshots.length-1],firstDry,firstDebtMiss,firstLivingMiss,before:round(b.cash+b.invest),gap,base:b,history:h};
+}
+function assessDecision(s){
+  const baseline=simulateDecision(s,false),purchase=simulateDecision(s,true),h=s.history,oldPayments=sum(loanSchedules().filter(x=>x.schedule.known),x=>x.schedule.firstPayment),newPayment=s.loanPrincipal>0?s.schedule.firstPayment:0;
+  const monthlyBefore=h.income-h.expense-oldPayments,monthlyAfter=monthlyBefore-newPayment-s.running,monthlyGap=Math.max(0,-monthlyAfter),monthlyPressure=newPayment+s.running,burden=h.income>0?monthlyPressure/h.income*100:(monthlyPressure>0?Infinity:0),unknownLoans=loanSchedules().filter(x=>!x.schedule.known&&x.loan.balance>0).length;
+  const assetsDelta=purchase.snapshots[0].assets-baseline.snapshots[0].assets,debtDelta=purchase.snapshots[0].debt-baseline.snapshots[0].debt,netDelta=purchase.snapshots[0].net-baseline.snapshots[0].net,finalDelta=purchase.final.net-baseline.final.net,reasons=[];
+  if(purchase.gap>0)reasons.push(`首期资金缺口 ${money(purchase.gap)}`);if(monthlyGap>0)reasons.push(`执行后每月现金流缺口 ${money(monthlyGap)}`);if(Number.isFinite(burden)&&burden>35)reasons.push(`新增月供及持有成本占月收入 ${burden.toFixed(1)}%`);if(!Number.isFinite(burden)&&monthlyPressure>0)reasons.push('当前没有可识别月收入，但项目存在持续月度支出');if(purchase.firstDry!==null)reasons.push(purchase.firstDry===0?'首期付款后可动用资金即刻见底':`第 ${purchase.firstDry} 个月可动用资金首次见底`);if(purchase.firstDebtMiss!==null)reasons.push(`第 ${purchase.firstDebtMiss} 个月开始无法足额偿还贷款`);if(purchase.firstLivingMiss!==null)reasons.push(`第 ${purchase.firstLivingMiss} 个月开始无法完全覆盖生活及持有支出`);if(purchase.base.cashMissing)reasons.push('现金起点尚未登记，首期资金判断不完整');if(unknownLoans)reasons.push(`现有 ${unknownLoans} 笔贷款缺少还款计划，未计入月供预测`);
+  let risk='low';if(purchase.gap>0||purchase.firstDry!==null||purchase.firstDebtMiss!==null||purchase.firstLivingMiss!==null)risk='high';else if(monthlyAfter<0||burden>35||unknownLoans>0||purchase.base.cashMissing||purchase.final.liquid<Math.max(0,h.expense))risk='mid';
+  const labels={low:'低风险 · 可执行',mid:'中风险 · 需谨慎',high:'高风险 · 不建议'};
+  return {s,baseline,purchase,metrics:{income:h.income,expense:h.expense,oldPayments,newPayment,monthlyBefore,monthlyAfter,monthlyGap,monthlyPressure,burden,unknownLoans,assetsDelta,debtDelta,netDelta,finalDelta,afterUpfront:purchase.snapshots[0].liquid},risk,tag:labels[risk],conclusion:reasons.length?reasons.join('；')+'。':'首期资金可覆盖，月度现金流能够承受，观察期内未出现资金断流。'};
+}
+function renderDecisionResult(r){
+  const p=r.metrics,s=r.s,fin=r.purchase.final,base=r.baseline.final,obs=s.observationMonths,ratio=Number.isFinite(p.burden)?`${p.burden.toFixed(1)}%`:'无法计算';
+  const rows=rowsForGranularity(r.purchase.snapshots,decisionGranularity),months=rows.map(x=>x.month),baselineRows=months.map(m=>r.baseline.snapshots[m]).filter(Boolean);
+  const nodeTable=`<div class="decision-section"><h3>资金与负债节点（${decisionGranularity==='month'?'月度':decisionGranularity==='quarter'?'季度':'年度'}）</h3><div class="milestone-table"><table><thead><tr><th>时间</th><th>可动用资金</th><th>总资产</th><th>总负债</th><th>净资产</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${periodPointLabel(x.month,decisionGranularity)}</td><td class="amount">${money(x.liquid)}</td><td class="amount">${money(x.assets)}</td><td class="amount">${money(x.debt)}</td><td class="amount">${money(x.net)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  $('decisionResult').innerHTML=`<div class="decision-banner"><span class="risk-tag ${r.risk}">${r.tag}</span><div><strong>${esc(r.conclusion)}</strong><p>近三个月平均收入 ${money(p.income)}、平均生活支出 ${money(p.expense)}；贷款 / 分期按合同期限观察，全款按 12 个月观察。</p></div></div>
+  <div class="decision-section"><h3>首期资金需求</h3><div class="decision-grid three"><div class="decision-metric"><span>首期资金总需求</span><strong>${money(s.upfront)}</strong></div><div class="decision-metric"><span>当前可动用资金</span><strong>${money(r.purchase.before)}</strong></div><div class="decision-metric"><span>首期资金缺口</span><strong class="${r.purchase.gap>0?'negative':''}">${money(r.purchase.gap)}</strong><small>首期后余额 ${money(p.afterUpfront)}</small></div></div></div>
+  <div class="decision-section"><h3>执行前后资产与负债变化</h3><div class="milestone-table"><table><thead><tr><th>指标</th><th>执行前</th><th>执行后（首期）</th><th>变化</th></tr></thead><tbody><tr><td>总资产</td><td class="amount">${money(r.baseline.snapshots[0].assets)}</td><td class="amount">${money(r.purchase.snapshots[0].assets)}</td><td class="amount">${p.assetsDelta>=0?'+':'−'}${money(Math.abs(p.assetsDelta))}</td></tr><tr><td>总负债</td><td class="amount">${money(r.baseline.snapshots[0].debt)}</td><td class="amount">${money(r.purchase.snapshots[0].debt)}</td><td class="amount">${p.debtDelta>=0?'+':'−'}${money(Math.abs(p.debtDelta))}</td></tr><tr><td>净资产</td><td class="amount">${money(r.baseline.snapshots[0].net)}</td><td class="amount">${money(r.purchase.snapshots[0].net)}</td><td class="amount">${p.netDelta>=0?'+':'−'}${money(Math.abs(p.netDelta))}</td></tr></tbody></table></div></div>
+  <div class="decision-section"><h3>每月现金流变化</h3><div class="decision-grid three"><div class="decision-metric"><span>新增月供</span><strong>${money(p.newPayment)}</strong></div><div class="decision-metric"><span>每月额外持有成本</span><strong>${money(s.running)}</strong></div><div class="decision-metric"><span>新增月度压力占收入</span><strong>${ratio}</strong><small>新增月供 + 持有成本</small></div><div class="decision-metric"><span>执行前每月结余</span><strong>${money(p.monthlyBefore)}</strong></div><div class="decision-metric"><span>执行后每月结余</span><strong class="${p.monthlyAfter<0?'negative':''}">${money(p.monthlyAfter)}</strong></div><div class="decision-metric"><span>执行后每月缺口</span><strong class="${p.monthlyGap>0?'negative':''}">${money(p.monthlyGap)}</strong></div></div></div>
+  <div class="decision-section"><h3>资金余额走势</h3><div class="chart-legend"><span><i class="legend-dot" style="background:#78917e"></i>执行本次决策</span><span><i class="legend-dot" style="background:#9b9a91"></i>不执行本次决策</span></div><div class="chart-box"><canvas id="decisionChart"></canvas></div><p class="muted" style="font-size:9px;line-height:1.6;margin:7px 0 0">首期付款从第 0 个月开始计入；红点表示可动用资金首次见底。</p></div>${nodeTable}
+  <div class="decision-section"><h3>观察期末对比</h3><div class="decision-grid three"><div class="decision-metric"><span>观察周期</span><strong>${obs} 个月</strong></div><div class="decision-metric"><span>期末总负债变化</span><strong>${fin.debt-base.debt>=0?'+':'−'}${money(Math.abs(fin.debt-base.debt))}</strong></div><div class="decision-metric"><span>期末净资产差值</span><strong class="${p.finalDelta>=0?'positive':'negative'}">${p.finalDelta>=0?'+':'−'}${money(Math.abs(p.finalDelta))}</strong><small>执行决策 − 不执行决策</small></div></div><div class="milestone-table"><table><thead><tr><th>指标</th><th>执行本次决策</th><th>不执行本次决策</th><th>差额</th></tr></thead><tbody><tr><td>期末可动用资金</td><td class="amount">${money(fin.liquid)}</td><td class="amount">${money(base.liquid)}</td><td class="amount">${money(fin.liquid-base.liquid)}</td></tr><tr><td>期末总资产</td><td class="amount">${money(fin.assets)}</td><td class="amount">${money(base.assets)}</td><td class="amount">${money(fin.assets-base.assets)}</td></tr><tr><td>期末总负债</td><td class="amount">${money(fin.debt)}</td><td class="amount">${money(base.debt)}</td><td class="amount">${money(fin.debt-base.debt)}</td></tr><tr><td>期末净资产</td><td class="amount">${money(fin.net)}</td><td class="amount">${money(base.net)}</td><td class="amount">${money(fin.net-base.net)}</td></tr></tbody></table></div></div>`;
+  $('decisionResultPeriod').textContent=`观察周期：${obs} 个月`;
+  drawLineChart('decisionChart',[{values:baselineRows.map(x=>x.liquid),color:'#9b9a91',dash:true},{values:rows.map(x=>x.liquid),color:'#78917e',width:2.5}],obs,{height:230,markPayment:true,paymentSeriesIndex:1,firstDry:r.purchase.firstDry,sampleMonths:months,granularity:decisionGranularity});
+}
+function renderDecisionHistory(){const records=data.simulator.decision.records||[];if(!records.length){$('decisionHistory').innerHTML='<div class="empty">暂时没有已保存的决策测算记录。</div>';return}$('decisionHistory').innerHTML=`<div class="decision-history-list">${records.map(x=>`<div class="decision-history-item"><div><strong>${esc(x.name)} · ${esc(x.typeName||'专项项目')}</strong><small>${esc(x.date||'')} · ${esc(x.tag||'')}<br>首期缺口 ${money(x.gap||0)} · 期末净资产变化 ${money(x.finalDelta||0)} · 观察 ${x.observationMonths?x.observationMonths+' 个月':x.horizon?x.horizon+' 年（旧版）':'12 个月'}</small></div><div class="decision-history-actions"><button class="text-btn" data-view-decision="${esc(x.id)}">查看</button><button class="text-btn delete" data-delete-decision="${esc(x.id)}">删除</button></div></div>`).join('')}</div>`}
+function runDecision(){
+  const button=$('runDecision');
+  try{
+    const s=parseDecision();
+    if(!s.name){$('decisionName').focus();toast('请先填写项目名称，例如：购车、旅行或设备。');return}
+    if(!Number.isFinite(s.price)||s.price<=0){$('decisionPrice').focus();toast('请填写大于 0 的项目总金额。');return}
+    if(!Number.isFinite(s.fees)||s.fees<0){$('decisionFees').focus();toast('一次性费用不能为负数，请检查后重试。');return}
+    if(!Number.isFinite(s.running)||s.running<0){$('decisionRunning').focus();toast('每月额外持有成本不能为负数，请检查后重试。');return}
+    if(s.pay!=='full'){
+      if(!Number.isFinite(s.down)||s.down<0||s.down>s.price){$('decisionDown').focus();toast('请填写有效首付，首付不能为负数或超过项目总金额。');return}
+      if(!Number.isFinite(s.rate)||s.rate<0||s.rate>50){$('decisionRate').focus();toast('贷款年利率必须在 0% 至 50% 之间。');return}
+      if(!Number.isInteger(s.term)||s.term<1||s.term>480){$('decisionTerm').focus();toast('贷款 / 分期期限必须为 1 至 480 个月的整数。');return}
+      if(!Number.isFinite(s.customPayment)||s.customPayment<0){$('decisionPayment').focus();toast('合同固定月供不能为负数。');return}
+    }
+    if(s.loanPrincipal>0&&!s.schedule.known){$('decisionPayment').focus();toast('还款计划无效：固定月供可能不足以覆盖利息，或贷款期限无效。请提高月供，或清空月供让系统自动估算。');return}
+    if(!Number.isInteger(s.observationMonths)||s.observationMonths<1||s.observationMonths>480){toast('无法确定观察周期，请检查支付方式和贷款期限。');return}
+    button.disabled=true;button.textContent='正在测算…';
+    const r=assessDecision(s);
+    const record={id:uid(),date:today(),name:s.name,typeName:s.typeName,tag:r.tag,risk:r.risk,gap:r.purchase.gap,monthlyNet:r.metrics.monthlyAfter,finalDelta:r.metrics.finalDelta,upfront:s.upfront,observationMonths:s.observationMonths,summary:{...r.metrics},result:clone(r)};
+    const next=clone(data);next.simulator.decision={...(next.simulator.decision||{}),draft:readDecisionDraft(),records:[record,...(next.simulator.decision.records||[])]};
+    if(!commit(next))throw new Error(storageFailureReason||'策略无法写入当前账本');
+    r.recordId=record.id;lastDecisionResult=r;
+    renderDecisionResult(r);renderDecisionHistory();saveToast('重大决策测算完成，本次策略及结果已保存');
+  }catch(error){
+    console.error('重大决策测算失败',error);
+    toast('测算失败：'+(error?.message||'发生未知错误，请检查输入后重试'));
+  }finally{button.disabled=false;button.textContent='测算并保存本次决策'}
+}
+function deleteDecision(id){deleteRecord('decision',id)}
+function clearDecisionDraft(){askConfirm('清空决策草稿','确定清空当前重大决策表单吗？真实账本和已保存的决策历史不会改变。',()=>{const next=clone(data);next.simulator.decision={...(next.simulator.decision||{}),draft:null,records:next.simulator.decision?.records||[]};commit(next);$('decisionType').value='car';$('decisionName').value='';$('decisionPrice').value='';$('decisionPay').value='full';applyDecisionDefaults();updatePayFields();toast('决策草稿已清空')},'确认清空')}
+function clearDecisionRecords(){if(!(data.simulator.decision.records||[]).length){toast('当前没有可清空的决策记录');return}askConfirm('清空重大决策记录','确定删除全部重大决策测算记录吗？此操作不会改变真实账本。',()=>{const next=clone(data);next.simulator.decision.records=[];commit(next);lastDecisionResult=null;renderDecisionHistory();$('decisionResult').innerHTML='<div class="empty">决策记录已清空。</div>';toast('重大决策记录已清空')},'确认清空')}
+function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`个人财富管理系统备份_${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('备份文件已生成，请妥善保存')}
+function migrateImportedBackup(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('备份文件内容不是有效的数据对象');
+  if(Array.isArray(raw.transactions)||Array.isArray(raw.assets)||Array.isArray(raw.loans)||raw.openingCash!==undefined)return normalizeData(raw);
+  if(Array.isArray(raw.incomes)||Array.isArray(raw.expenses)||Array.isArray(raw.liabilities)){
+    const migrated=blankData();
+    migrated.transactions=[...(raw.incomes||[]).map(x=>({id:x.id||uid(),type:'income',date:x.date||today(),amount:num(x.amount),category:x.category||'其他收入',note:x.name||x.note||''})),...(raw.expenses||[]).map(x=>({id:x.id||uid(),type:'expense',date:x.date||today(),amount:num(x.amount),category:x.category||'其他支出',note:x.name||x.note||''}))];
+    migrated.assets=(raw.assets||[]).map(x=>({id:x.id||uid(),name:x.name||'未命名资产',class:legacyAssetClass(x),value:num(x.value??x.amount),status:'available',expectedReturn:null,note:x.note||''}));
+    migrated.loans=(raw.liabilities||[]).map(x=>({id:x.id||uid(),name:x.name||'未命名负债',assetId:x.assetId||'',balance:num(x.balance??x.amount),rate:num(x.rate),remainingMonths:null,method:'manual',customPayment:0,closed:false}));
+    return normalizeData(migrated);
+  }
+  throw new Error('未识别备份格式；请选择本系统导出的 JSON 备份文件');
+}
+async function importBackupFile(file){
+  if(!file)return;
+  try{
+    if(file.size>20*1024*1024)throw new Error('备份文件超过 20 MB，无法导入');
+    const raw=JSON.parse(await file.text()),incoming=migrateImportedBackup(raw);
+    const counts=`收入与支出 ${incoming.transactions.length} 条、资产 ${incoming.assets.length} 项、贷款 ${incoming.loans.length} 笔、重大决策 ${incoming.simulator.decision.records.length} 条`;
+    askConfirm('确认导入备份',`即将用所选备份替换当前账本。
+${counts}
+导入后当前数据将被覆盖，建议先导出当前备份。`,()=>{
+      if(!commit(incoming)){toast('导入失败：'+(storageFailureReason||'无法提交数据'));return}
+      lastDeepResult=null;lastDecisionResult=null;renderAll();
+      if(activePage==='wealth')showSim('deep');
+      saveToast('备份已导入');
+    },'确认导入');
+  }catch(error){console.error('导入备份失败',error);toast('导入失败：'+(error?.message||'无法读取文件'))}
+  finally{$('importFileInput').value=''}
+}
+function initialize(){
+  data=loadData();
+  try{const probe='__wealth_os_probe__';window.localStorage.setItem(probe,'1');if(window.localStorage.getItem(probe)!=='1')throw new Error('校验失败');window.localStorage.removeItem(probe);storageMode='local'}catch{storageMode=readTab()?'tab':'memory'}
+  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  document.querySelectorAll('[data-sim]').forEach(b=>b.addEventListener('click',()=>showSim(b.dataset.sim)));
+  $('modalForm').addEventListener('submit',submitModal);$('modalSaveBtn').addEventListener('click',submitModal);$('modalClose').addEventListener('click',closeModal);$('modalCancel').addEventListener('click',closeModal);$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
+  $('confirmCancel').addEventListener('click',closeConfirm);$('confirmAccept').addEventListener('click',()=>{const action=pendingConfirmAction;closeConfirm();if(typeof action==='function')action()});$('confirmBackdrop').addEventListener('click',e=>{if(e.target===$('confirmBackdrop'))closeConfirm()});
+  $('setCashBtn').addEventListener('click',()=>openModal('cash'));if($('setCashInTransactions'))$('setCashInTransactions').addEventListener('click',()=>openModal('cash'));$('addTransactionBtn').addEventListener('click',()=>openModal('transaction',null,{type:'expense',date:selectedPeriodDefaultDate()}));$('addAssetBtn').addEventListener('click',()=>openModal('asset'));if($('addLoanBtn'))$('addLoanBtn').addEventListener('click',()=>openModal('loan'));
+  $('privacyBtn').addEventListener('click',()=>{const next=clone(data);next.settings.hideAmounts=!next.settings.hideAmounts;commit(next);renderAll();$('privacyBtn').textContent=data.settings.hideAmounts?'显示金额':'隐藏金额';saveToast('金额显示设置已更新')});
+  $('periodSwitch').addEventListener('click',e=>{const b=e.target.closest('[data-period]');if(!b)return;periodMode=b.dataset.period;selectedPeriod=periodValueForDate(today(),periodMode);document.querySelectorAll('#periodSwitch button').forEach(x=>x.classList.toggle('active',x===b));fillPeriodOptions();renderTransactions()});
+  $('periodSelect').addEventListener('change',e=>{selectedPeriod=e.target.value;renderTransactions()});$('transactionType').addEventListener('change',renderTransactions);$('transactionSearch').addEventListener('input',renderTransactions);
+  $('assetFilters').addEventListener('click',e=>{const b=e.target.closest('[data-asset-filter]');if(!b)return;activeAssetFilter=b.dataset.assetFilter;renderAssets()});
+  document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.editTx){const x=data.transactions.find(t=>t.id===b.dataset.editTx);if(x)openModal('transaction',x)}else if(b.dataset.delTx)deleteRecord('tx',b.dataset.delTx);else if(b.dataset.editAsset){const x=data.assets.find(a=>a.id===b.dataset.editAsset);if(x)openModal('asset',x)}else if(b.dataset.delAsset)deleteRecord('asset',b.dataset.delAsset);else if(b.dataset.editLoan){const x=data.loans.find(l=>l.id===b.dataset.editLoan);if(x)openModal('loan',x)}else if(b.dataset.delLoan)deleteRecord('loan',b.dataset.delLoan);else if(b.dataset.addLoan)openModal('loan',null,{assetId:b.dataset.addLoan});else if(b.dataset.deleteDecision)deleteDecision(b.dataset.deleteDecision);else if(b.dataset.viewDecision){const x=data.simulator.decision.records.find(r=>r.id===b.dataset.viewDecision);if(x?.result?.s?.observationMonths&&x.result.purchase?.snapshots){showPage('wealth');showSim('decision');lastDecisionResult={...clone(x.result),recordId:x.id};renderDecisionResult(lastDecisionResult);toast('已载入这条历史决策结果')}else if(x)toast(`${x.name}：${x.tag}；首期缺口 ${money(x.gap)}；期末净资产变化 ${money(x.finalDelta)}。这是旧版本记录，保留摘要供查阅。`)}});
+  $('runDeep').addEventListener('click',runDeep);$('clearDeepDraft').addEventListener('click',clearDeep);$('deepGranularitySwitch').addEventListener('click',e=>{const b=e.target.closest('[data-gran]');if(!b)return;deepGranularity=b.dataset.gran;$('deepGranularitySwitch').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));if(lastDeepResult)renderDeepResult(lastDeepResult)});$('decisionGranularitySwitch').addEventListener('click',e=>{const b=e.target.closest('[data-gran]');if(!b)return;decisionGranularity=b.dataset.gran;$('decisionGranularitySwitch').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));if(lastDecisionResult)renderDecisionResult(lastDecisionResult)});
+  $('decisionType').addEventListener('change',()=>{applyDecisionDefaults();saveDecisionDraft()});$('decisionPay').addEventListener('change',()=>{updatePayFields();saveDecisionDraft()});$('decisionForm').addEventListener('change',saveDecisionDraft);$('decisionForm').addEventListener('input',e=>{if(e.target.matches('input'))saveDecisionDraft()});
+  $('runDecision').addEventListener('click',e=>{e.preventDefault();runDecision()});$('clearDecisionDraft').addEventListener('click',clearDecisionDraft);$('clearDecisionRecords').addEventListener('click',clearDecisionRecords);$('exportBtn').addEventListener('click',exportBackup);$('importBtn').addEventListener('click',()=>$('importFileInput').click());$('importFileInput').addEventListener('change',e=>importBackupFile(e.target.files?.[0]));
+  commit(data);
+  renderAll();showPage('overview');$('privacyBtn').textContent=data.settings.hideAmounts?'显示金额':'隐藏金额';
+  if(storageMode==='memory')toast('当前持久存储不可用：本次页面内的新增和删除仍会生效，请先导出备份。');else if(storageMode==='tab')toast('当前使用标签页暂存，关闭标签页前请导出备份。');else if(data.openingCash===null)toast('建议先设置现金起点，再录入近三个月收支，完善财务基线。');
+  window.addEventListener('resize',()=>{if(lastDeepResult&&activePage==='wealth'&&$('pane-deep').classList.contains('active'))renderDeepResult(lastDeepResult);if(lastDecisionResult&&activePage==='wealth'&&$('pane-decision').classList.contains('active'))renderDecisionResult(lastDecisionResult)});
+}
+window.PERSONAL_FINANCE={version:17,getData:()=>clone(data),getSummary:()=>currentBase(),exportBackup};
+initialize();
+})();
+</script>
+</body>
+</html>
