@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="财务管理">
 <!-- V18.2：主屏幕银行卡图标已内嵌在本 HTML 中。 -->
-<title>个人财富管理系统 V21</title>
+<title>个人财富管理系统 V22</title>
 <style>
 :root{--bg:#f3f0e8;--paper:#fbfaf6;--card:rgba(255,255,255,.84);--ink:#302d26;--muted:#8f897c;--line:rgba(126,108,76,.15);--gold:#b69a65;--gold2:#8b744d;--sage:#78917e;--rose:#ae786f;--blue:#8093a1;--shadow:0 15px 40px rgba(67,57,39,.065),inset 0 1px 0 rgba(255,255,255,.92);--r:19px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}body{background:radial-gradient(ellipse at 8% -6%,#fff,transparent 34%),radial-gradient(ellipse at 95% 18%,rgba(207,190,153,.23),transparent 32%),linear-gradient(155deg,#faf8f2,#f0ede5 58%,#f6f4ee)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(182,154,101,.25);outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.positive{color:#62836b!important}.negative{color:#a75e55!important}.mono{font-variant-numeric:tabular-nums}.app{min-height:100vh;max-width:1480px;margin:0 auto;display:grid;grid-template-columns:232px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;padding:28px 16px 22px 22px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:2px 8px}.brand-mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;color:#faf7ed;background:linear-gradient(145deg,#8c7958,#423c30);box-shadow:0 8px 18px rgba(72,58,34,.16);font-weight:800;font-size:17px}.brand strong{display:block;font-size:15px;letter-spacing:.02em}.brand small{display:block;margin-top:4px;font-size:10px;color:#a19887}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#756f63;text-align:left;padding:13px 14px;border-radius:13px;font-size:13px;font-weight:620;display:flex;align-items:center;gap:12px}.nav button .ico{width:22px;height:22px;display:grid;place-items:center;font-size:17px;color:#9b8965}.nav button.active{background:rgba(255,255,255,.76);color:#3c382f;box-shadow:0 4px 16px rgba(73,62,42,.055),inset 0 0 0 1px rgba(255,255,255,.9)}.nav button.active .ico{color:#896f43}.side-bottom{margin-top:auto;padding:14px 11px;border-top:1px solid var(--line);color:#9a9386;font-size:10px;line-height:1.7}.side-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.side-actions button{border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:9px;padding:7px 9px;color:#85785f;font-size:10px}.main{min-width:0;padding:30px 34px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 24px}.page-heading h1{margin:0;font-size:25px;font-weight:740;letter-spacing:-.04em}.page-heading p{margin:7px 0 0;color:var(--muted);font-size:11px}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.icon-action,.soft-btn,.primary-btn,.danger-btn{border:1px solid var(--line);border-radius:12px;min-height:38px;padding:0 13px;color:#756748;background:rgba(255,255,255,.68);font-size:11px;font-weight:650}.primary-btn{border:0;color:#fffaf1;background:linear-gradient(135deg,#b8a174,#887047);box-shadow:0 7px 16px rgba(137,112,67,.16)}.danger-btn{color:#a36860;background:rgba(174,120,111,.08);border-color:rgba(174,120,111,.18)}.page{display:none;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}.card{border:1px solid rgba(255,255,255,.94);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);min-width:0}.hero-card{padding:24px 25px 20px;position:relative;overflow:hidden;background:linear-gradient(130deg,rgba(255,255,255,.94),rgba(255,255,255,.78) 55%,rgba(231,220,198,.64))}.hero-card:after{content:"";position:absolute;width:240px;height:190px;right:-75px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(205,180,132,.3),transparent 70%);pointer-events:none}.hero-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.eyebrow{color:#9a8966;font-size:10px;font-weight:750;letter-spacing:.12em}.privacy-btn{border:1px solid rgba(255,255,255,.95);border-radius:99px;background:rgba(255,255,255,.62);padding:7px 11px;color:#887b62;font-size:10px}.hero-label{margin-top:21px;font-size:12px;color:#786e5b}.hero-value{font-size:clamp(34px,5vw,49px);line-height:1.12;letter-spacing:-.065em;font-weight:520;margin-top:5px;font-variant-numeric:tabular-nums}.hero-meta{margin-top:12px;color:#918979;font-size:10px}.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}.metric-card{padding:16px 17px;min-height:102px}.metric-card .label{font-size:10px;color:#8f887b}.metric-card strong{display:block;margin-top:12px;font-size:21px;font-weight:740;letter-spacing:-.035em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric-card small{display:block;margin-top:5px;color:#a29a8c;font-size:9px;line-height:1.5}.subline{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 4px 2px;color:#837c70;font-size:11px}.subline b{color:#4b473e;font-size:12px;margin-left:5px;font-variant-numeric:tabular-nums}.overview-lower{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:13px;margin-top:14px}.panel-card{padding:19px 20px}.panel-title{font-size:13px;font-weight:740;margin:0 0 14px}.distribution{display:grid;gap:11px}.dist-row{display:grid;grid-template-columns:104px minmax(0,1fr) 88px;align-items:center;gap:10px;font-size:10px;color:#777164}.dist-track{height:8px;border-radius:99px;background:#eeeae1;overflow:hidden}.dist-bar{height:100%;border-radius:99px;background:var(--bar,var(--gold));width:0}.dist-val{text-align:right;color:#5f594f;font-weight:650;font-variant-numeric:tabular-nums}.cashflow-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cashflow-mini div{padding:12px;border-radius:13px;background:#f7f5ef}.cashflow-mini span{display:block;color:#999183;font-size:9px}.cashflow-mini strong{display:block;margin-top:7px;font-size:15px;font-variant-numeric:tabular-nums}.cash-setup{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:13px;background:rgba(255,255,255,.5);color:#918979;font-size:10px}.cash-setup button{border:0;background:none;color:#8b744d;font-weight:700;font-size:10px}.debt-fold{margin-top:14px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.54)}.debt-fold summary{padding:13px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;list-style:none;color:#807664;font-size:11px}.debt-fold summary::-webkit-details-marker{display:none}.debt-fold summary b{color:#655d50}.debt-fold-content{padding:0 0 13px}.debt-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(126,108,76,.1);font-size:10px}.section-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:15px}.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.segmented{display:inline-flex;gap:3px;padding:3px;border-radius:11px;background:#eae6dc}.segmented button{border:0;border-radius:8px;background:transparent;padding:7px 12px;color:#827b6d;font-size:10px}.segmented button.active{background:#fffefa;color:#413b30;box-shadow:0 2px 7px rgba(64,54,38,.07)}.select,.search{min-height:35px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:rgba(255,255,255,.75);color:#595347;font-size:10px}.search{min-width:180px}.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.summary-chip{padding:14px 16px}.summary-chip span{display:block;color:#928a7d;font-size:10px}.summary-chip strong{display:block;margin-top:7px;font-size:18px;font-variant-numeric:tabular-nums}.table-card{overflow:hidden}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:13px 15px;border-bottom:1px solid rgba(126,108,76,.1);text-align:left;font-size:10px;white-space:nowrap}th{color:#918a7d;font-weight:650;background:rgba(247,245,239,.8)}td{color:#565146}td.amount{text-align:right;font-weight:700;font-size:11px;font-variant-numeric:tabular-nums}td:last-child,th:last-child{text-align:right}.row-actions{display:flex;justify-content:flex-end;gap:5px}.text-btn{border:0;background:none;color:#8a744a;font-size:10px;padding:5px}.text-btn.delete{color:#a56c63}.empty{padding:35px 16px;text-align:center;color:#a19a8d;font-size:11px}.asset-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.asset-summary .summary-chip{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.94);border-radius:16px}.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.filter-chip{flex:0 0 auto;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.6);padding:8px 12px;color:#827b6d;font-size:10px}.filter-chip.active{background:#806d4c;color:white;border-color:#806d4c}.asset-list{display:grid;gap:10px}.asset-card{padding:16px 17px}.asset-main{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.asset-name{font-size:13px;font-weight:750}.asset-type{display:inline-block;margin-top:6px;padding:4px 7px;border-radius:7px;background:#f3f0e8;color:#8b7958;font-size:9px}.asset-value{text-align:right;font-size:17px;font-weight:760;font-variant-numeric:tabular-nums}.asset-share{margin-top:4px;color:#a39b8d;font-size:9px}.asset-meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:11px;color:#898274;font-size:9px}.asset-actions{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}.asset-loans{margin-top:11px;border-top:1px solid rgba(126,108,76,.11);padding-top:9px}.asset-loans summary{cursor:pointer;color:#82765f;font-size:10px}.loan-inline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:10px;color:#746d60}.loan-inline button{border:0;background:none;color:#8b744d;font-size:10px}.allocation-card{margin-bottom:14px;padding:18px}.sim-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px;padding:5px;background:#eae6dc;border-radius:13px}.sim-tabs button{border:0;border-radius:9px;padding:9px 13px;color:#777164;background:transparent;font-size:10px;font-weight:650}.sim-tabs button.active{background:#fffefa;color:#40392e;box-shadow:0 2px 8px rgba(70,59,41,.07)}.sim-pane{display:none}.sim-pane.active{display:block}.sim-card{padding:19px}.sim-base{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.sim-base .summary-chip{border:1px solid var(--line);border-radius:12px;background:#faf8f3}.sim-base .summary-chip strong{font-size:15px}.sim-note{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f7f4ec;color:#777062;font-size:10px;line-height:1.75}.sim-action{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.field{display:grid;gap:6px;margin-top:11px;min-width:0}.field.full{grid-column:1/-1}.field label{color:#827b6e;font-size:10px}.field input,.field select,.field textarea{width:100%;min-height:42px;border:1px solid var(--line);border-radius:11px;padding:0 11px;background:white;color:#433e34;font-size:12px;min-width:0}.field textarea{padding:10px;min-height:68px}.assumption-heading{margin:15px 0 10px;font-size:11px;font-weight:750;color:#7c6b4b}.assumption-grid .field input,.assumption-grid .field select{min-height:39px}.advanced-fold{margin-top:13px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.48)}.advanced-fold summary{padding:12px 0;cursor:pointer;color:#7e725b;font-size:10px;font-weight:700;list-style:none}.advanced-fold[open]{padding-bottom:12px}.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.result-card{padding:14px;border-radius:13px;border:1px solid var(--line);background:#fbfaf7}.result-card span{display:block;color:#90897c;font-size:9px}.result-card strong{display:block;margin-top:8px;font-size:17px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.chart-box{position:relative;width:100%;height:250px;min-height:250px;border:1px solid var(--line);border-radius:13px;background:#fffefa;padding:9px}.chart-box canvas{width:100%;height:230px;display:block}.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px;color:#80796c;font-size:9px}.chart-legend span{display:inline-flex;align-items:center;gap:5px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%}.milestone-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.milestone-item{padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fbfaf7;min-width:0}.milestone-item span{display:block;color:#8e877a;font-size:9px}.milestone-item strong{display:block;margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.milestone-item small{display:block;margin-top:4px;color:#9c9487;font-size:8px}.milestone-table{margin-top:15px;overflow:auto;border:1px solid var(--line);border-radius:13px}.milestone-table table{min-width:720px}.decision-banner{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;padding:17px;border:1px solid var(--line);border-radius:15px;background:#faf8f3;margin-bottom:13px}.risk-tag{padding:9px 11px;border-radius:99px;font-size:10px;font-weight:800;white-space:nowrap}.risk-tag.low{background:#e6f1e7;color:#39764a}.risk-tag.mid{background:#fff1d6;color:#8a641d}.risk-tag.high{background:#f8e4e0;color:#a13e35}.decision-banner strong{display:block;font-size:13px;line-height:1.6}.decision-banner p{margin:4px 0 0;color:#777164;font-size:10px;line-height:1.7}.decision-section{margin-top:17px}.decision-section h3{font-size:12px;margin:0 0 9px}.decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.decision-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.decision-metric{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.75);min-width:0}.decision-metric span{display:block;color:#8e877a;font-size:9px}.decision-metric strong{display:block;margin-top:8px;font-size:19px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.decision-metric small{display:block;margin-top:5px;color:#a0998b;font-size:9px;line-height:1.55}.decision-history-list{display:grid;gap:8px}.decision-history-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.65)}.decision-history-item strong{display:block;font-size:11px}.decision-history-item small{display:block;color:#938b7d;font-size:9px;margin-top:5px;line-height:1.6}.decision-history-actions{display:flex;align-items:center;gap:6px}.modal-backdrop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(44,39,30,.35);backdrop-filter:blur(7px)}.modal-backdrop.open{display:flex}.modal{width:min(100%,540px);max-height:min(90vh,850px);overflow:auto;padding:22px;border:1px solid rgba(255,255,255,.93);border-radius:22px;background:#faf9f5;box-shadow:0 25px 90px rgba(38,32,22,.24)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h2{margin:0;font-size:17px}.close{border:0;background:none;color:#8d8576;font-size:23px}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1;min-height:43px}.toast{position:fixed;z-index:50;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:11px 16px;border-radius:99px;background:#39372f;color:white;font-size:11px;transition:.2s;box-shadow:0 9px 26px rgba(0,0,0,.18);max-width:calc(100% - 32px);white-space:normal;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.file-input{display:none}.mobile-nav{display:none}.storage-note{font-size:9px;color:#9b9385;margin-top:8px;line-height:1.6}
@@ -154,6 +154,37 @@
 .wish-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 @media(max-width:700px){.overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-panels{grid-template-columns:1fr}.wish-items{grid-template-columns:1fr}}
 
+
+/* V22 总览与模拟排版 */
+.overview-balance-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.42fr);align-items:end;gap:22px;position:relative;z-index:1;margin-top:12px}
+.overview-hero .hero-label{margin-top:0}
+.overview-hero .hero-value{margin-top:7px}
+.overview-available-balance{padding:14px 16px;border:1px solid rgba(255,255,255,.9);border-radius:14px;background:rgba(255,255,255,.52)}
+.overview-available-balance span{display:block;color:#827965;font-size:10px}
+.overview-available-balance strong{display:block;margin-top:8px;color:#4a4439;font-size:clamp(20px,2.6vw,27px);font-weight:730;letter-spacing:-.035em;overflow-wrap:anywhere}
+.overview-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+.overview-panel{padding:19px 20px}
+.overview-debt-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.overview-debt-row .panel-title{margin:0}
+.overview-debt-row strong{font-size:18px;font-variant-numeric:tabular-nums}
+.input-percent-wrap{position:relative;display:flex;align-items:center}
+.input-percent-wrap input{padding-right:40px!important}
+.input-percent-wrap span{position:absolute;right:14px;color:#8c806c;font-size:12px;pointer-events:none}
+.transactions-toolbar{align-items:stretch;gap:14px}
+.transactions-toolbar .period-toolbar-left{display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:center;flex:1 1 460px;min-width:0}
+.transactions-toolbar #periodSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;min-width:0;gap:5px}
+.transactions-toolbar #periodSwitch button{padding:9px 16px;min-width:0;white-space:nowrap}
+.transactions-toolbar .toolbar-right{flex:1 1 470px;min-width:0}
+@media(max-width:700px){
+  .overview-balance-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .overview-available-balance{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .overview-available-balance strong{margin-top:0;text-align:right}
+  .transactions-toolbar .period-toolbar-left{width:100%;grid-template-columns:minmax(0,1fr) 105px;gap:7px}
+  .transactions-toolbar #periodSwitch button{padding:9px 5px;font-size:10px}
+  .transactions-toolbar .toolbar-right{width:100%}
+}
+
+.topbar.topbar-nav-only{display:none}
 </style>
 </head>
 <body>
@@ -181,25 +212,23 @@
       </div>
       <section class="card hero-card overview-hero">
         <div class="hero-top"><span class="eyebrow">我的资产</span><button class="privacy-btn" id="privacyBtn" type="button">隐藏金额</button></div>
-        <div class="hero-label">当前净资产</div>
-        <div class="hero-value mono" id="overviewNetWorth">¥0</div>
-      </section>
-      <div class="metric-grid overview-metrics">
-        <div class="card metric-card"><span class="label">总资产</span><strong id="overviewTotalAssets">¥0</strong></div>
-        <div class="card metric-card"><span class="label">可用现金</span><strong id="overviewCash">¥0</strong></div>
-        <div class="card metric-card"><span class="label">固定和长期资产</span><strong id="overviewPhysical">¥0</strong></div>
-      </div>
-      <div class="overview-lower overview-panels">
-        <section class="card panel-card"><h2 class="panel-title">资产分布</h2><div class="distribution" id="overviewAssetDistribution"></div></section>
-        <div class="overview-side-panels">
-          <section class="card panel-card"><h2 class="panel-title">收支统计</h2><div class="cashflow-mini"><div><span>收入</span><strong class="positive" id="overviewIncome">¥0</strong></div><div><span>支出</span><strong class="negative" id="overviewExpense">¥0</strong></div><div><span>结余</span><strong id="overviewSurplus">¥0</strong></div></div></section>
-          <section class="card panel-card overview-debt"><div class="overview-debt-row"><h2 class="panel-title">负债分期</h2><strong id="overviewDebtTotal">¥0</strong></div><div class="overview-debt-count" id="overviewDebtCount">0 笔未结清记录</div></section>
+        <div class="overview-balance-grid">
+          <div class="overview-primary-balance"><div class="hero-label">当前总资产</div><div class="hero-value mono" id="overviewCurrentAssets">¥0</div></div>
+          <div class="overview-available-balance"><span>可用现金</span><strong class="mono" id="overviewCash">¥0</strong></div>
         </div>
+      </section>
+      <div class="overview-panels">
+        <section class="card panel-card overview-panel"><h2 class="panel-title">资产分布</h2><div class="distribution" id="overviewAssetDistribution"></div></section>
+        <section class="card panel-card overview-panel overview-debt">
+          <div class="overview-debt-row"><h2 class="panel-title">负债分期</h2><strong id="overviewDebtTotal">¥0</strong></div>
+          <div class="distribution" id="overviewDebtDistribution"></div>
+        </section>
+        <section class="card panel-card overview-panel"><h2 class="panel-title">收支统计</h2><div class="cashflow-mini"><div><span>收入</span><strong class="positive" id="overviewIncome">¥0</strong></div><div><span>支出</span><strong class="negative" id="overviewExpense">¥0</strong></div><div><span>结余</span><strong id="overviewSurplus">¥0</strong></div></div></section>
       </div>
     </section>
 
     <section class="page" id="page-transactions">
-      <div class="section-toolbar"><div class="toolbar-left"><div class="segmented" id="periodSwitch"><button class="active" data-period="month">月度</button><button data-period="quarter">季度</button><button data-period="year">年度</button></div><select class="select" id="periodSelect"></select></div><div class="toolbar-right"><select class="select" id="transactionType"><option value="all">全部记录</option><option value="income">收入</option><option value="expense">支出</option></select><input class="search" id="transactionSearch" placeholder="搜索分类或备注"><button class="primary-btn" id="addTransactionBtn">＋ 添加收入 / 支出</button></div></div>
+      <div class="section-toolbar transactions-toolbar"><div class="toolbar-left period-toolbar-left"><div class="segmented" id="periodSwitch"><button class="active" data-period="month">月度</button><button data-period="quarter">季度</button><button data-period="year">年度</button></div><select class="select" id="periodSelect"></select></div><div class="toolbar-right"><select class="select" id="transactionType"><option value="all">全部记录</option><option value="income">收入</option><option value="expense">支出</option></select><input class="search" id="transactionSearch" placeholder="搜索分类或备注"><button class="primary-btn" id="addTransactionBtn">＋ 添加收入 / 支出</button></div></div>
       <div class="summary-strip tx-summary"><div class="card summary-chip"><span>当前可用现金</span><strong id="txCashBalance">¥0</strong><small><button class="text-btn" id="setCashInTransactions" type="button">设置现金起点</button></small></div><div class="card summary-chip"><span>收入合计</span><strong class="positive" id="txIncomeTotal">¥0</strong></div><div class="card summary-chip"><span>支出合计</span><strong class="negative" id="txExpenseTotal">¥0</strong></div><div class="card summary-chip"><span>本期结余</span><strong id="txSurplusTotal">¥0</strong></div></div>
       <div class="card table-card"><div class="table-wrap" id="transactionTable"></div></div>
       <section class="card loan-panel"><div class="section-toolbar"><div><h2 class="panel-title" style="margin:0">负债 / 分期</h2></div><button class="primary-btn" id="addLoanBtn" type="button">＋ 添加负债 / 分期</button></div><div class="loan-total-strip"><span>当前负债</span><strong id="loanTotal">¥0</strong><span>已知月供合计</span><strong id="loanPaymentTotal">¥0</strong></div><div id="loanList" class="loan-list"></div></section>
@@ -225,31 +254,27 @@
               <h2 class="panel-title" style="margin:0">财富模拟</h2>
               
             </div>
-            <span class="eyebrow">资产与现金流推演</span>
+            <span class="eyebrow">收益测算</span>
           </div>
           <div class="form-grid assumption-grid" id="deepAssumptions">
-            <div class="field"><label>模拟金额</label><input id="deepIncome" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>模拟金额</label><input id="deepAmount" type="number" min="0" step="0.01" value="0"></div>
             <div class="field"><label>模拟支出</label><input id="deepExpense" type="number" min="0" step="0.01" value="0"></div>
-            <div class="field"><label>投资年化收益率</label><input id="deepReturn" type="number" min="-99.9" max="200" step="0.1" value="0"></div>
+            <div class="field"><label>投资年化收益率</label><div class="input-percent-wrap"><input id="deepReturn" type="number" min="-99.9" max="200" step="0.1" value="0"><span>%</span></div></div>
             <div class="field"><label>模拟期限</label><select id="deepHorizon"><option value="1">1 个月</option><option value="2">2 个月</option><option value="3">3 个月（一个季度）</option><option value="5">5 个月</option><option value="6">6 个月</option><option value="12">1 年</option><option value="24">2 年</option><option value="36">3 年</option><option value="60" selected>5 年</option><option value="120">10 年</option></select></div>
           </div>
           <div class="sim-action sim-actions-wrap">
-            <button class="soft-btn" id="clearDeepDraft" type="button">清空模拟参数</button>
-            <button class="primary-btn" id="runDeep" type="button">保存参数并开始模拟</button>
+            <button class="soft-btn" id="clearDeepDraft" type="button">清空</button>
+            <button class="primary-btn" id="runDeep" type="button">开始估算</button>
           </div>
         </section>
         <section class="card sim-card" style="margin-top:12px">
           <div class="section-toolbar"><h2 class="panel-title" style="margin:0">财富变化曲线</h2><div class="toolbar-right"><div class="segmented" id="deepGranularitySwitch"><button data-gran="month">月度</button><button class="active" data-gran="quarter">季度</button><button data-gran="year">年度</button></div><span class="eyebrow" id="deepResultMeta">等待测算</span></div></div>
-          <div class="chart-legend">
-            <span><i class="legend-dot" style="background:#9b8358"></i>总资产</span>
-            <span><i class="legend-dot" style="background:#78917e"></i>净资产</span>
-            <span><i class="legend-dot" style="background:#8093a1"></i>可动用资金</span>
-            <span><i class="legend-dot" style="background:#ae786f"></i>累计投资收益</span>
-          </div>
+          <div class="chart-legend"><span><i class="legend-dot" style="background:#9b8358"></i>预计金额</span></div>
+          <div class="result-grid" id="deepSummaryResults"></div>
           <div class="chart-box deep-chart-box"><canvas id="deepChart"></canvas></div>
           <div id="deepMilestones" class="milestone-grid"></div>
-          <div class="sim-note" id="deepMethodNote">保存参数并开始模拟后，这里会显示逐月推演结果及关键时间节点。</div>
-          <div class="table-wrap milestone-table" id="deepResults"><div class="empty">填写参数后，点击“保存参数并开始模拟”。</div></div>
+          <div class="sim-note" id="deepMethodNote">测算后会显示扣除模拟支出后的可投入金额、预计收益和期限末金额。</div>
+          <div class="table-wrap milestone-table" id="deepResults"><div class="empty">填写四项参数后，点击“开始估算”。</div></div>
         </section>
       </div>
 
@@ -313,10 +338,10 @@
 <script>
 (()=>{
 'use strict';
-const KEY='wealth-os-v21-data';
-const TAB_MARK='__WEALTH_OS_V21_TAB__';
-const LEGACY_TAB_MARKS=['__WEALTH_OS_V20_TAB__','__WEALTH_OS_V19_TAB__','__WEALTH_OS_V18_TAB__','__WEALTH_OS_V17_TAB__','__WEALTH_OS_V16_TAB__','__WEALTH_OS_V15_TAB__'];
-const LEGACY_KEYS=['wealth-os-v20-data','wealth-os-v19-data','wealth-os-v18-data','wealth-os-v17-data','wealth-os-v16-data','wealth-os-v15-data','wealth-os-v14-data','wealth-os-v13-data','wealth-os-v12-data','wealth-os-v8-data','wealth-os-v7-data','wealth-os-v6-data','wealth-os-v5-data','wealth-os-v4-data','xinle_finance_data_v16','xinle_finance_data_v15','xinle_finance_data_v14','xinle_finance_data_v13','xinle_finance_data_v12','xinle_finance_data_v11','xinle_finance_data_v10','xinle_finance_data_v9','xinle_finance_data_v8'];
+const KEY='wealth-os-v22-data';
+const TAB_MARK='__WEALTH_OS_V22_TAB__';
+const LEGACY_TAB_MARKS=['__WEALTH_OS_V21_TAB__','__WEALTH_OS_V20_TAB__','__WEALTH_OS_V19_TAB__','__WEALTH_OS_V18_TAB__','__WEALTH_OS_V17_TAB__','__WEALTH_OS_V16_TAB__','__WEALTH_OS_V15_TAB__'];
+const LEGACY_KEYS=['wealth-os-v21-data','wealth-os-v20-data','wealth-os-v19-data','wealth-os-v18-data','wealth-os-v17-data','wealth-os-v16-data','wealth-os-v15-data','wealth-os-v14-data','wealth-os-v13-data','wealth-os-v12-data','wealth-os-v8-data','wealth-os-v7-data','wealth-os-v6-data','wealth-os-v5-data','wealth-os-v4-data','xinle_finance_data_v16','xinle_finance_data_v15','xinle_finance_data_v14','xinle_finance_data_v13','xinle_finance_data_v12','xinle_finance_data_v11','xinle_finance_data_v10','xinle_finance_data_v9','xinle_finance_data_v8'];
 const $=id=>document.getElementById(id);
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const monthNow=()=>today().slice(0,7);
@@ -334,12 +359,12 @@ const expenseCats=['消费购物','旅行娱乐','投资理财','其他支出','
 const colors={financial:'#7f9b8b',physical:'#a98072',cash:'#b79b67'};
 let storageMode='local',data=null,activePage='overview',activeAssetFilter='all',periodMode='month',selectedPeriod=monthNow(),deepGranularity='quarter',decisionGranularity='quarter',modalState=null,lastDeepResult=null,lastDecisionResult=null,toastTimer=null;
 
-function blankData(){return {version:21,openingCash:null,openingDate:monthNow()+'-01',transactions:[],assets:[],loans:[],wishes:[],simulator:{deep:{inputs:null},decision:{draft:null,records:[]}},settings:{hideAmounts:false}}}
+function blankData(){return {version:22,openingCash:null,openingDate:monthNow()+'-01',transactions:[],assets:[],loans:[],wishes:[],simulator:{deep:{inputs:null},decision:{draft:null,records:[]}},settings:{hideAmounts:false}}}
 function normalizeData(raw){
   const source=raw&&typeof raw==='object'?raw:{};
   const sourceVersion=Number(source.version||19);
   const d={...blankData(),...source};
-  d.version=21;
+  d.version=22;
   d.transactions=Array.isArray(source.transactions)?source.transactions.map(t=>{const type=t.type==='income'?'income':'expense',rawCategory=String(t.category||(type==='income'?'其他收入':'其他支出'));return {...t,id:t.id||uid(),type,date:t.date||today(),amount:Math.max(0,num(t.amount)),category:type==='expense'?normalizeExpenseCategory(rawCategory):normalizeIncomeCategory(rawCategory),excludedFromForecast:!!t.excludedFromForecast||(type==='expense'&&['贷款 / 分期','债务利息','资产购置'].includes(rawCategory)),note:String(t.note||'')}}):[];
   const normalizedAssets=Array.isArray(source.assets)?source.assets.map(a=>({...a,id:a.id||uid(),name:a.name||'未命名资产',class:legacyAssetClass(a),value:Math.max(0,num(a.value??a.amount)),status:['available','locked','longterm'].includes(a.status)?a.status:'available',expectedReturn:a.expectedReturn===''||a.expectedReturn===undefined?null:(a.expectedReturn===null?null:num(a.expectedReturn)),expectedDepreciation:Math.max(0,Math.min(100,num(a.expectedDepreciation))),projectionYears:Math.max(1,Math.min(50,Math.floor(num(a.projectionYears)||3))),note:String(a.note||'')})):[];
   d.openingCash=source.openingCash===null||source.openingCash===undefined?null:num(source.openingCash);
@@ -443,18 +468,21 @@ function distributionHtml(includeCash=true){
   const rows=[['现金存款',cashValue,colors.cash],['投资理财',classTotal('financial'),colors.financial],['实物资产',classTotal('physical'),colors.physical]],total=sum(rows,x=>Math.max(0,x[1]));
   return rows.filter(x=>x[1]!==0).map(x=>`<div class="dist-row"><span>${x[0]}</span><div class="dist-track"><div class="dist-bar" style="--bar:${x[2]};width:${total>0?Math.max(0,x[1])/total*100:0}%"></div></div><span class="dist-val">${amount(x[1])}</span></div>`).join('')||'<div class="empty">添加资产后，这里会显示三类资产分布。</div>';
 }
+function debtDistributionHtml(){
+  const loans=activeLoans().filter(x=>num(x.balance)>0),total=sum(loans,x=>num(x.balance));
+  if(!loans.length)return '<div class="empty">目前没有未结清的负债或分期。</div>';
+  return loans.map(l=>{const value=Math.max(0,num(l.balance)),pct=total>0?value/total*100:0;return `<div class="dist-row"><span title="${esc(l.name)}">${esc(l.name)}</span><div class="dist-track"><div class="dist-bar" style="--bar:#ae786f;width:${pct.toFixed(2)}%"></div></div><span class="dist-val">${amount(value)}</span></div>`}).join('');
+}
 function renderOverview(){
-  const b=currentBase(),flow=totalsOf(monthTransactions(monthNow())),surplus=round(flow.income-flow.expense),loans=activeLoans();
-  $('overviewNetWorth').textContent=amount(b.net);
-  $('overviewTotalAssets').textContent=amount(b.assets);
+  const b=currentBase(),flow=totalsOf(monthTransactions(monthNow())),surplus=round(flow.income-flow.expense);
+  $('overviewCurrentAssets').textContent=amount(b.assets);
   $('overviewCash').textContent=amount(b.cash);
-  $('overviewPhysical').textContent=amount(b.fixed);
   $('overviewIncome').textContent=amount(flow.income);
   $('overviewExpense').textContent=amount(flow.expense);
   $('overviewSurplus').textContent=amount(surplus);
   $('overviewDebtTotal').textContent=amount(b.debt);
-  $('overviewDebtCount').textContent=`${loans.length} 笔未结清记录`;
   $('overviewAssetDistribution').innerHTML=distributionHtml(true);
+  $('overviewDebtDistribution').innerHTML=debtDistributionHtml();
   $('privacyBtn').textContent=data.settings.hideAmounts?'显示金额':'隐藏金额';
 }
 function periodValueForDate(date,mode=periodMode){
@@ -543,7 +571,19 @@ function toggleWish(id){
   if(!commit(next))return;renderWishes();saveToast(w.completed?'这项心愿已标记完成':'已取消完成标记');
 }
 
-function showPage(page){activePage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${page}`));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const map={overview:'财务总览',transactions:'收入与支出',assets:'资产与分配',wealth:'财富模拟',wishes:'心愿'};$('pageTitle').textContent=map[page]||'财务总览';if(page==='overview')renderOverview();if(page==='transactions'){fillPeriodOptions();renderTransactions()}if(page==='assets')renderAssets();if(page==='wealth'){renderDeepBase();renderDecisionBase()}if(page==='wishes')renderWishes()}
+function showPage(page){
+  activePage=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===`page-${page}`));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  const map={overview:'财务总览',transactions:'',assets:'',wealth:'财富模拟',wishes:'心愿'};
+  $('pageTitle').textContent=map[page]??'财务总览';
+  document.querySelector('.topbar')?.classList.toggle('topbar-nav-only',page==='transactions'||page==='assets');
+  if(page==='overview')renderOverview();
+  if(page==='transactions'){fillPeriodOptions();renderTransactions()}
+  if(page==='assets')renderAssets();
+  if(page==='wealth'){renderDeepBase();renderDecisionBase()}
+  if(page==='wishes')renderWishes();
+}
 function showSim(which){document.querySelectorAll('.sim-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.sim===which));document.querySelectorAll('.sim-pane').forEach(p=>p.classList.toggle('active',p.id===`pane-${which}`));if(which==='deep')renderDeepBase();else renderDecisionBase()}
 function renderAll(){renderOverview();fillPeriodOptions();renderTransactions();renderAssets();renderWishes();if(activePage==='wealth'){renderDeepBase();renderDecisionBase()}}
 function field(label,name,value,type='text',placeholder='',full=false){let numberAttrs='';if(type==='number'){if(name==='expectedReturn')numberAttrs='min="-100" max="200" step="0.1"';else if(name==='expectedDepreciation')numberAttrs='min="0" max="100" step="0.1"';else if(name==='projectionYears')numberAttrs='min="1" max="50" step="1"';else numberAttrs='min="0" step="0.01"'}const autofill=name==='name'?'autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true"':'';return `<div class="field ${full?'full':''}"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value??'')}" placeholder="${esc(placeholder)}" ${numberAttrs} ${autofill} ${name==='name'?'required':''}></div>`}
@@ -611,13 +651,15 @@ function deleteRecord(kind,id){
 function calcPayment(principal,rate,months){if(principal<=0||!months)return 0;const r=rate/1200;if(r===0)return round(principal/months);const f=Math.pow(1+r,months);return round(principal*r*f/(f-1))}
 function buildSchedule(loan){const p=num(loan.balance),rate=num(loan.rate),n=Number(loan.remainingMonths);if(p<=0||!Number.isInteger(n)||n<=0||loan.method==='manual')return {rows:[],firstPayment:0,totalPayment:0,totalInterest:0,known:false};let bal=p,total=0,intTotal=0;const rows=[],regular=loan.method==='custom'?num(loan.customPayment):calcPayment(p,rate,n);for(let i=1;i<=n&&bal>.005;i++){const interest=round(bal*rate/1200);let principal=loan.method==='equalPrincipal'?Math.min(bal,i===n?bal:round(p/n)):Math.min(bal,Math.max(0,round(regular-interest)));if(loan.method==='custom'&&regular<=interest)return {rows:[],firstPayment:0,totalPayment:0,totalInterest:0,known:false};const payment=round(principal+interest);bal=round(Math.max(0,bal-principal));rows.push({payment,principal,interest,balance:bal});total=round(total+payment);intTotal=round(intTotal+interest)}return {rows,firstPayment:rows[0]?.payment||0,totalPayment:total,totalInterest:intTotal,known:rows.length>0}}
 function loanSchedules(){return activeLoans().map(loan=>({loan,schedule:buildSchedule(loan)}))}
-function deepDefaults(){const h=historyAverage();return {income:h.income,expense:h.expense,returnRate:0,horizonMonths:60}}
-function readDeepInputs(){const val=id=>{const raw=$(id).value;return raw===''?0:Number(raw)};return {income:val('deepIncome'),expense:val('deepExpense'),returnRate:val('deepReturn'),horizonMonths:Number($('deepHorizon').value)}}
-function validDeep(p){return ['income','expense'].every(k=>Number.isFinite(p[k])&&p[k]>=0)&&Number.isFinite(p.returnRate)&&p.returnRate>-100&&p.returnRate<=200&&Number.isInteger(p.horizonMonths)&&p.horizonMonths>=1&&p.horizonMonths<=120}
+function deepDefaults(){return {amount:0,expense:0,annualRate:0,horizonMonths:60}}
+function readDeepInputs(){const val=id=>{const raw=$(id).value;return raw===''?0:Number(raw)};return {amount:val('deepAmount'),expense:val('deepExpense'),annualRate:val('deepReturn'),horizonMonths:Number($('deepHorizon').value)}}
+function validDeep(p){return Number.isFinite(p.amount)&&p.amount>=0&&Number.isFinite(p.expense)&&p.expense>=0&&Number.isFinite(p.annualRate)&&p.annualRate>-100&&p.annualRate<=200&&Number.isInteger(p.horizonMonths)&&p.horizonMonths>=1&&p.horizonMonths<=120}
 function renderDeepBase(){
-  const defaults=deepDefaults(),saved=data.simulator.deep.inputs||{},savedMonths=Number(saved.horizonMonths??(Number(saved.horizon||5)*12)),ids={income:'deepIncome',expense:'deepExpense',returnRate:'deepReturn'};
-  for(const [k,id] of Object.entries(ids)){const el=$(id);if(el&&document.activeElement!==el)el.value=saved[k]??defaults[k]}
-  const horizonSelect=$('deepHorizon'),hasPreset=[...horizonSelect.options].some(o=>o.value===String(savedMonths));
+  const defaults=deepDefaults(),saved=data.simulator.deep.inputs||{};
+  const values={amount:saved.amount??saved.income??defaults.amount,expense:saved.expense??defaults.expense,annualRate:saved.annualRate??saved.returnRate??defaults.annualRate};
+  const ids={amount:'deepAmount',expense:'deepExpense',annualRate:'deepReturn'};
+  for(const [k,id] of Object.entries(ids)){const el=$(id);if(el&&document.activeElement!==el)el.value=values[k]}
+  const savedMonths=Number(saved.horizonMonths??(Number(saved.horizon||5)*12)),horizonSelect=$('deepHorizon'),hasPreset=[...horizonSelect.options].some(o=>o.value===String(savedMonths));
   if(document.activeElement!==horizonSelect)horizonSelect.value=hasPreset?String(savedMonths):'60';
 }
 function createProjectionState(){
@@ -654,27 +696,14 @@ function growProjectionAssets(state,defaultInvestmentRate=0){
   return {investmentGain,totalGain};
 }
 function runDeepModel(p){
-  const b=currentBase(),state=createProjectionState(),startingInvestment=stateClassTotal(state,['financial']),startingNetWorth=b.net;
-  const loans=loanSchedules().map(x=>({loan:x.loan,balance:num(x.loan.balance),schedule:x.schedule}));
-  const months=p.horizonMonths,snapshots=[];let cumIncome=0,cumExpense=0,cumDebtPayments=0,cumInvestmentEarnings=0,firstDry=null;
-  const snapshot=month=>{const loanDebt=sum(loans,x=>x.balance),overdraft=Math.max(0,-state.cash),assets=stateTotalAssets(state),debt=round(loanDebt+overdraft),liquid=stateLiquidValue(state);return {month,cash:round(state.cash),investment:stateClassTotal(state,['financial']),fixed:stateClassTotal(state,['physical']),assets,debt,net:round(assets-debt),liquid,cumIncome:round(cumIncome),cumExpense:round(cumExpense),cumDebtPayments:round(cumDebtPayments),investmentEarnings:round(cumInvestmentEarnings),cumCashflow:round(cumIncome-cumExpense-cumDebtPayments)}};
+  const principal=round(Math.max(0,p.amount-p.expense)),annualFactor=Math.max(0,1+p.annualRate/100),snapshots=[];
+  const snapshot=month=>{
+    const futureValue=round(principal*Math.pow(annualFactor,month/12));
+    return {month,principal,futureValue,gain:round(futureValue-principal)};
+  };
   snapshots.push(snapshot(0));
-  for(let month=1;month<=months;month++){
-    const growth=growProjectionAssets(state,p.returnRate);cumInvestmentEarnings=round(cumInvestmentEarnings+growth.investmentGain);
-    const income=round(p.income),expense=round(p.expense);state.cash=round(state.cash+income);cumIncome=round(cumIncome+income);
-    consume(state,expense);cumExpense=round(cumExpense+expense);
-    let paidThisMonth=0;
-    for(const item of loans){
-      if(item.balance<=.005)continue;
-      const interest=round(item.balance*num(item.loan.rate)/1200);let paid=0;
-      if(item.schedule.known){const row=item.schedule.rows[month-1];if(row){const due=num(row.payment),available=stateLiquidValue(state),payable=Math.min(due,available);if(payable>0){consume(state,payable);paid=payable}}}
-      item.balance=round(Math.max(0,item.balance+interest-paid));paidThisMonth=round(paidThisMonth+paid);
-    }
-    cumDebtPayments=round(cumDebtPayments+paidThisMonth);
-    if(stateLiquidValue(state)<=.005&&firstDry===null)firstDry=month;
-    snapshots.push(snapshot(month));
-  }
-  return {snapshots,final:snapshots[snapshots.length-1],firstDry,base:b,inputs:p,startingInvestment,startingNetWorth,unknownLoanCount:loans.filter(x=>!x.schedule.known&&x.balance>0).length};
+  for(let month=1;month<=p.horizonMonths;month++)snapshots.push(snapshot(month));
+  return {inputs:p,principal,expenseGap:round(Math.max(0,p.expense-p.amount)),snapshots,final:snapshots[snapshots.length-1]};
 }
 function drawLineChart(canvasId,series,totalMonths,opts={}){
   const canvas=$(canvasId);if(!canvas)return;
@@ -739,15 +768,19 @@ function rowsForGranularity(snapshots,granularity){
 function periodPointLabel(month,granularity){if(month===0)return '当前';if(granularity==='month')return `第 ${month} 个月`;if(granularity==='quarter')return month%3===0?`第 ${month/3} 季度`:`第 ${month} 个月`;return month%12===0?`第 ${month/12} 年`:`第 ${month} 个月`}
 function durationLabel(months){const n=Math.max(0,Math.floor(Number(months)||0));if(n<12)return `${n} 个月`;const years=Math.floor(n/12),rest=n%12;return rest?`${years} 年 ${rest} 个月`:`${years} 年`}
 function renderDeepResult(r){
-  const rows=rowsForGranularity(r.snapshots,deepGranularity),months=rows.map(x=>x.month);
-  $('deepResults').innerHTML=`<table><thead><tr><th>时间节点</th><th>总资产</th><th>净资产</th><th>累计投资收益</th><th>可动用资金</th><th>累计收支差</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${periodPointLabel(x.month,deepGranularity)}</td><td class="amount">${money(x.assets)}</td><td class="amount">${money(x.net)}</td><td class="amount">${money(x.investmentEarnings)}</td><td class="amount">${money(x.liquid)}</td><td class="amount">${money(x.cumCashflow)}</td></tr>`).join('')}</tbody></table>`;
-  const targets=[1,2,3,5,6,12,24,36,60,120].filter(m=>m<=r.inputs.horizonMonths);if(!targets.includes(r.inputs.horizonMonths))targets.push(r.inputs.horizonMonths);$('deepMilestones').innerHTML=targets.map(month=>{const r0=r.snapshots[month],label=durationLabel(month);return `<div class="milestone-item"><span>${label}</span><strong>${money(r0.assets)}</strong><small>净资产 ${money(r0.net)}<br>累计收益 ${money(r0.investmentEarnings)}<br>可动用 ${money(r0.liquid)}</small></div>`}).join('');
+  const rows=rowsForGranularity(r.snapshots,deepGranularity),months=rows.map(x=>x.month),end=r.final;
+  $('deepSummaryResults').innerHTML=[
+    ['可投入金额',money(r.principal)],['预计收益',money(end.gain)],['预计金额',money(end.futureValue)]
+  ].map(x=>`<div class="result-card"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+  $('deepResults').innerHTML=`<table><thead><tr><th>时间节点</th><th>可投入金额</th><th>预计收益</th><th>预计金额</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${periodPointLabel(x.month,deepGranularity)}</td><td class="amount">${money(x.principal)}</td><td class="amount">${money(x.gain)}</td><td class="amount">${money(x.futureValue)}</td></tr>`).join('')}</tbody></table>`;
+  const targets=[1,2,3,6,12,24,36,60,120].filter(m=>m<=r.inputs.horizonMonths);if(!targets.includes(r.inputs.horizonMonths))targets.push(r.inputs.horizonMonths);
+  $('deepMilestones').innerHTML=targets.map(month=>{const point=r.snapshots[month],label=durationLabel(month);return `<div class="milestone-item"><span>${label}</span><strong>${money(point.futureValue)}</strong><small>预计收益 ${money(point.gain)}</small></div>`}).join('');
   $('deepResultMeta').textContent=`${durationLabel(r.inputs.horizonMonths)} · ${deepGranularity==='month'?'月度':deepGranularity==='quarter'?'季度':'年度'}节点`;
-  $('deepMethodNote').textContent=`累计模拟金额 ${money(r.final.cumIncome)}，累计模拟支出 ${money(r.final.cumExpense)}，已还贷款 ${money(r.final.cumDebtPayments)}，累计投资收益 ${money(r.final.investmentEarnings)}。${r.firstDry===null?'预测期内可动用资金未归零。':`可动用资金在第 ${r.firstDry} 个月首次归零。`}${r.unknownLoanCount?`另有 ${r.unknownLoanCount} 笔贷款缺少还款计划，未假设还款，只按录入年利率计提利息。`:''}`;
-  drawLineChart('deepChart',[{values:rows.map(x=>x.assets),color:'#9b8358',width:2.5},{values:rows.map(x=>x.net),color:'#78917e'},{values:rows.map(x=>x.liquid),color:'#8093a1'},{values:rows.map(x=>x.investmentEarnings),color:'#ae786f'}],r.inputs.horizonMonths,{height:250,keyMonths:[1,2,3,5,6,12,24,36,60,120].filter(m=>m<=r.inputs.horizonMonths),sampleMonths:months,granularity:deepGranularity});
+  $('deepMethodNote').textContent=`计算口径：可投入金额 = 模拟金额 ${money(r.inputs.amount)} − 模拟支出 ${money(r.inputs.expense)}；预计金额 = 可投入金额 × (1 + ${r.inputs.annualRate}%）^(期限月数 ÷ 12)。输入 20 表示年化 20%，不是 20 倍。${r.expenseGap>0?'模拟支出高于模拟金额，可投入金额按 0 元计算。':''}结果为固定年化收益假设下的估算，不代表实际收益保证。`;
+  drawLineChart('deepChart',[{values:rows.map(x=>x.futureValue),color:'#9b8358',width:2.5}],r.inputs.horizonMonths,{height:250,keyMonths:[1,2,3,6,12,24,36,60,120].filter(m=>m<=r.inputs.horizonMonths),sampleMonths:months,granularity:deepGranularity});
 }
-function runDeep(){const p=readDeepInputs();if(!validDeep(p)){toast('请检查输入：金额不能为负数，年化收益率必须大于 -100%。');return}const next=clone(data);next.simulator.deep={...(next.simulator.deep||{}),inputs:p};commit(next);lastDeepResult=runDeepModel(p);renderDeepResult(lastDeepResult);saveToast('财富模拟完成，参数已保存')}
-function clearDeep(){askConfirm('清空模拟参数','确定清空财富模拟参数和本次结果吗？真实账本数据不会改变。',()=>{const next=clone(data);next.simulator.deep={inputs:null};commit(next);lastDeepResult=null;renderDeepBase();$('deepResults').innerHTML='<div class="empty">模拟参数已清空，重新填写后可再次测算。</div>';$('deepMilestones').innerHTML='';$('deepMethodNote').textContent='保存参数并开始模拟后，这里会显示逐月推演结果及关键时间节点。';$('deepResultMeta').textContent='等待测算';toast('模拟参数已清空')},'确认清空')}
+function runDeep(){const p=readDeepInputs();if(!validDeep(p)){toast('请检查输入：模拟金额和支出不能为负数，年化收益率必须大于 -100%。');return}const next=clone(data);next.simulator.deep={...(next.simulator.deep||{}),inputs:p};commit(next);lastDeepResult=runDeepModel(p);renderDeepResult(lastDeepResult);saveToast('财富估算完成，参数已保存')}
+function clearDeep(){askConfirm('清空模拟参数','确定清空四项财富模拟参数和本次估算结果吗？真实账本数据不会改变。',()=>{const next=clone(data);next.simulator.deep={inputs:null};commit(next);lastDeepResult=null;renderDeepBase();$('deepSummaryResults').innerHTML='';$('deepResults').innerHTML='<div class="empty">填写四项参数后，点击“开始估算”。</div>';$('deepMilestones').innerHTML='';$('deepMethodNote').textContent='测算后会显示扣除模拟支出后的可投入金额、预计收益和期限末金额。';$('deepResultMeta').textContent='等待测算';toast('模拟参数已清空')},'确认清空')}
 const decisionNames={assetAcquisition:'资产购置',investment:'投资理财',dailyConsumption:'日常消费',travel:'旅行游玩',other:'其他专项支出'};
 function normalizeDecisionType(type){const map={car:'assetAcquisition',home:'assetAcquisition',equipment:'assetAcquisition',luxury:'dailyConsumption',physicalPurchase:'assetAcquisition',selfInvestment:'investment',financialInvestment:'investment',investment:'investment',education:'investment',medical:'other',social:'dailyConsumption'};return decisionNames[type]?type:(map[type]||'other')}
 const decisionDefaults={
@@ -869,15 +902,9 @@ function initialize(){
   if(storageMode==='memory')toast('浏览器本地存储不可用：本次页面内的修改暂时有效，刷新或关闭后可能丢失。');else if(storageMode==='tab')toast('当前仅能暂存于标签页，关闭标签页后可能丢失。');
   window.addEventListener('resize',()=>{if(lastDeepResult&&activePage==='wealth'&&$('pane-deep').classList.contains('active'))renderDeepResult(lastDeepResult);if(lastDecisionResult&&activePage==='wealth'&&$('pane-decision').classList.contains('active'))renderDecisionResult(lastDecisionResult)});
 }
-window.PERSONAL_FINANCE={version:21,getData:()=>clone(data),getSummary:()=>currentBase()};
+window.PERSONAL_FINANCE={version:22,getData:()=>clone(data),getSummary:()=>currentBase()};
 initialize();
 })();
 </script>
 </body>
 </html>
-
-/* V21：按三类资产、四项财富模拟输入、五种购买决策与双栏心愿清单收口。 */
-.overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
-.wish-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.wish-group{margin-top:0;min-width:0}
-@media(max-width:700px){.overview-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.wish-list{grid-template-columns:1fr}}
